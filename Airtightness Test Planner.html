@@ -185,7 +185,7 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:'Segoe UI',Arial,sa
   </button>
   <div class="tb-sep"></div>
   <div class="tb-label">Draw</div>
-  <button class="tb-btn" data-tool="boundary" title="Tested Boundary">
+  <button class="tb-btn" data-tool="boundary" title="Test Boundary">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="2.5" stroke-linejoin="round">
       <polygon points="12,3 21,8 21,16 12,21 3,16 3,8"/>
     </svg>
@@ -208,6 +208,13 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:'Segoe UI',Arial,sa
       <polyline points="3,16 8,12 3,8" fill="none" stroke="#60a5fa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
       <line x1="3" y1="12" x2="18" y2="12" stroke="#60a5fa" stroke-width="2.5" stroke-linecap="round"/>
       <polygon points="21,12 15,9 15,15" fill="#60a5fa"/>
+    </svg>
+  </button>
+  <button class="tb-btn" data-tool="ethernet" title="Network Communication (computer ⇄ manometer / device)">
+    <svg width="22" height="22" viewBox="0 0 24 24">
+      <line x1="4" y1="12" x2="20" y2="12" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"/>
+      <rect x="1.5" y="9" width="5" height="6" rx="0.6" fill="#fef9c3" stroke="#a16207" stroke-width="1.4"/>
+      <rect x="17.5" y="9" width="5" height="6" rx="0.6" fill="#fef9c3" stroke="#a16207" stroke-width="1.4"/>
     </svg>
   </button>
   <button class="tb-btn" data-tool="seal" title="Temp Seal Area">
@@ -339,6 +346,7 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:'Segoe UI',Arial,sa
       <span id="page-indicator" style="font-size:12px;color:#555;min-width:84px;text-align:center;">Page 1 / 1</span>
       <button class="topbar-btn" id="btn-next-page" title="Next page (PageDown)">▶</button>
     </span>
+    <button class="topbar-btn" id="topbar-save-project" title="Save the current project (with markups) to a .atp.json file you can re-open later">Save Project</button>
     <button class="topbar-btn primary" id="topbar-export-png">Export PNG</button>
     <button class="topbar-btn primary" id="topbar-export-pdf">Export PDF</button>
     <button class="topbar-btn help-cta" id="btn-help" title="Help &amp; About — instructions, tips, and credits"><span class="help-q" aria-hidden="true">?</span>Help &amp; About</button>
@@ -358,7 +366,7 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:'Segoe UI',Arial,sa
 <!-- Inline text editor -->
 <div id="inline-editor">
   <div class="ie-row" id="ie-row-1"><span class="ie-tag" id="ie-tag-1">Label</span><input id="inline-input" type="text" maxlength="40"></div>
-  <div class="ie-row" id="ie-row-2" style="display:none"><span class="ie-tag">Location</span><input id="inline-input-2" type="text" maxlength="40"></div>
+  <div class="ie-row" id="ie-row-2" style="display:none"><span class="ie-tag" id="ie-tag-2">Location</span><input id="inline-input-2" type="text" maxlength="40"></div>
 </div>
 
 <!-- Help / About modal -->
@@ -366,7 +374,7 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:'Segoe UI',Arial,sa
   <div id="help-box">
     <button id="help-close" title="Close">&times;</button>
     <h1 style="display:flex;align-items:center;gap:12px;"><svg width="36" height="36" viewBox="0 0 64 64" style="flex-shrink:0;" aria-hidden="true"><defs><filter id="hm-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5"/></filter></defs><path d="M 10 30 L 32 10 L 54 30 L 54 54 L 10 54 Z" fill="#ff9800" filter="url(#hm-glow)" opacity=".9"/><path d="M 10 30 L 32 10 L 54 30 L 54 54 L 10 54 Z" fill="#ffffff"/><path d="M 10 30 L 32 10 L 54 30 L 54 54 L 10 54 Z" fill="#9b27af" fill-opacity="0.5" stroke="#5b21b6" stroke-width="2.5" stroke-linejoin="round"/></svg><span>Airtightness Test Planner — Help &amp; About</span></h1>
-    <p>Airtightness Test Planner is a free, single-file tool for preparing whole-building airtightness test plans from construction PDFs. Open a PDF: mark up the tested boundary, blower-door locations, interior and exterior reference tubes, temporary seal locations, and any notes, then export a clean plan as a PNG or PDF.</p>
+    <p>Airtightness Test Planner is a free, single-file tool for preparing whole-building airtightness test plans. Open a construction drawing PDF: use the app to mark up the test boundary, blower-door locations, interior and exterior reference tubes, temporary seal locations, notes, and more. When it's done, you can export a clean plan as a PNG or PDF.</p>
 
     <h2>Getting started</h2>
     <p>Click <b>Open PDF</b> (or drop a file anywhere on the workspace). Multi-page PDFs load every page — use the <b>◀ ▶</b> arrows or PageUp/PageDown to move between them. Each page keeps its own annotations and undo history.</p>
@@ -383,9 +391,9 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:'Segoe UI',Arial,sa
       <tr>
         <td class="tool-cell">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9b27af" stroke-width="2.5" stroke-linejoin="round"><polygon points="12,3 21,8 21,16 12,21 3,16 3,8"/></svg>
-          Tested Boundary
+          Test Boundary
         </td>
-        <td>Click to add a boundary around the pressurized volume. Return the line to the first point (or double-click) to close the polygon. Closed boundaries stay highlighted in orange.</td>
+        <td>Click to add a boundary around the tested area. Return the line to the first point (or double-click) to close the polygon.</td>
       </tr>
       <tr>
         <td class="tool-cell">
@@ -407,6 +415,13 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:'Segoe UI',Arial,sa
           Interior Reference
         </td>
         <td>Blue line with arrowhead indicating an interior envelope reference tube.</td>
+      </tr>
+      <tr>
+        <td class="tool-cell">
+          <svg width="22" height="22" viewBox="0 0 24 24"><line x1="4" y1="12" x2="20" y2="12" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"/><rect x="1.5" y="9" width="5" height="6" rx="0.6" fill="#fef9c3" stroke="#a16207" stroke-width="1.4"/><rect x="17.5" y="9" width="5" height="6" rx="0.6" fill="#fef9c3" stroke="#a16207" stroke-width="1.4"/></svg>
+          Network Communication
+        </td>
+        <td>Yellow multi-point line designating a network communication channel between computers, manometers, and/or devices. Small yellow squares appear at each end — double-click the line (or either end square) to fill in start and end labels (e.g. 'WiFi from computer', 'Cat5 to manometer 467').</td>
       </tr>
       <tr>
         <td class="tool-cell">
@@ -455,7 +470,7 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:'Segoe UI',Arial,sa
           <svg width="22" height="22" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="2" fill="white" stroke="#444" stroke-width="1.8"/><rect x="2" y="3" width="20" height="5" fill="#1e2433"/><text x="12" y="7" font-size="3.4" fill="#fff" font-family="Arial" font-weight="bold" text-anchor="middle">SUMMARY</text><line x1="2" y1="12" x2="22" y2="12" stroke="#bbb" stroke-width="0.6"/><line x1="2" y1="15" x2="22" y2="15" stroke="#bbb" stroke-width="0.6"/><line x1="2" y1="18" x2="22" y2="18" stroke="#bbb" stroke-width="0.6"/><line x1="9" y1="8" x2="9" y2="21" stroke="#bbb" stroke-width="0.6"/><line x1="15" y1="8" x2="15" y2="21" stroke="#bbb" stroke-width="0.6"/></svg>
           Place Component Summary
         </td>
-        <td>Drops a spreadsheet-style summary table listing every labeled component on this page: manometers with their 4-channel port assignments (blank channels show as &ldquo;Ambient&rdquo;), fans, reference lines, and tested boundary — each with its label and location. Drag a corner to resize.</td>
+        <td>Drops a spreadsheet-style summary table listing every labeled component on this page: manometers with their 4-channel port assignments (blank channels show as &ldquo;Ambient&rdquo;), fans, reference lines, network communications, and test boundary — each with its label and location. Drag a corner to resize.</td>
       </tr>
       <tr>
         <td class="tool-cell">
@@ -475,16 +490,19 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:'Segoe UI',Arial,sa
       <tr><td>Delete / Backspace</td><td>While drawing: remove the last point placed. Otherwise: delete the selected item.</td></tr>
       <tr><td>Ctrl+Z / Ctrl+Y</td><td>Undo / Redo (per page).</td></tr>
       <tr><td>PageUp / PageDown</td><td>Previous / next page.</td></tr>
-      <tr><td>1–0, C, S, D</td><td>Quick-switch tools: 1 select, 2 boundary, 3 fan, 4 ext ref, 5 int ref, 6 seal, 7 manometer, 8 callout, 9 computer, D device, 0 key, S summary, C compass.</td></tr>
+      <tr><td>1–0, C, S, D, E</td><td>Quick-switch tools: 1 select, 2 boundary, 3 fan, 4 ext ref, 5 int ref, 6 seal, 7 manometer, 8 callout, 9 computer, D device, E network communication, 0 key, S summary, C compass.</td></tr>
     </table>
 
+    <h2>Saving &amp; reopening a working project</h2>
+    <p><b>Save Project</b> writes a single self-contained <code>.atp.json</code> file containing the loaded page bitmaps and every annotation in their current state. To pick up where you left off, just open that <code>.atp.json</code> file the same way you would a PDF — drag-and-drop, or click <b>Open PDF</b> and pick the project file. Every icon comes back live and editable, with its labels and connections intact. Undo history is reset on reopen.</p>
+
     <h2>Exporting</h2>
-    <p><b>Export PNG</b> saves the current page as a high-resolution image, plus a separate <i>-component-summary.png</i> tabulating every labeled component (if any labels have been added). <b>Export PDF</b> writes every drawing page into a single PDF and automatically appends a Component Summary page at the end. Ready to share with the client, GC, or field crew.</p>
+    <p><b>Export PNG</b> saves the current page as a high-resolution image, plus a separate <i>-component-summary.png</i> tabulating every labeled component (if any labels have been added). <b>Export PDF</b> writes <i>only the marked-up pages</i> from the loaded PDF into a single export (blank passthrough pages are skipped) and automatically appends a Component Summary page at the end. Ready to share with the client, GC, or field crew.</p>
 
     <h2>About</h2>
-    <p>Airtightness Test Planner was developed by <b>Green Mountain Enclosure Consulting LLC</b>. This app is designed for professional airtightness testers, building enclosure consultants, and commissioning agents. Your PDF never leaves your computer — all rendering and markup happens locally in the browser.</p>
-    <p>This tool is free. If it's saved you time, tips are welcome: <a href="#" id="help-donate-link" style="color:#9b27af;font-weight:600;text-decoration:none;">☕ Buy me a coffee</a>.</p>
-    <p class="sub">Manufacturer-neutral. Icons and line styling are conventions, not endorsements. Feedback &amp; feature requests are always welcome.</p>
+    <p>Airtightness Test Planner was developed by <b>Green Mountain Enclosure Consulting LLC</b>. The app is designed for building enclosure consultants, BECx service providers, and anyone else who wants to execute well-planned, well-documented building airtightness tests.</p>
+    <p>This tool is free. We've put a fair amount of time and thought into its development — if it has saved you an hour or few, a donation would be welcome: <a href="#" id="help-donate-link" style="color:#9b27af;font-weight:600;text-decoration:none;">☕ Buy me a coffee</a>.</p>
+    <p class="sub">Feedback &amp; feature requests are always welcome.</p>
   </div>
 </div>
 
@@ -502,7 +520,7 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:'Segoe UI',Arial,sa
 </div>
 
 <!-- Hidden file input -->
-<input type="file" id="file-input" accept=".pdf,image/png,image/jpeg" style="display:none">
+<input type="file" id="file-input" accept=".pdf,image/png,image/jpeg,.atp.json,application/json" style="display:none">
 
 <script>
 /* pdfjs-dist v3.11.174 inlined */
@@ -1002,7 +1020,11 @@ const PORTS = {
   bRef   : [0.82, 0.82],
 };
 
-const LINE_TOOLS = new Set(['fan','extRef','intRef']);
+// All polyline-style tools (share drawing UX: click-to-add, dbl-click-to-finish)
+const LINE_TOOLS = new Set(['fan','extRef','intRef','ethernet']);
+// Subset of LINE_TOOLS that snap to manometer ports and create connections.
+// Ethernet is excluded — it's a free-form comms line that can terminate anywhere.
+const SNAP_LINE_TOOLS = new Set(['fan','extRef','intRef']);
 
 const TOOL_HINTS = {
   select    : 'Click to select · Drag to move · Double-click to edit text · Del to delete',
@@ -1010,6 +1032,7 @@ const TOOL_HINTS = {
   fan       : 'Click to add points · Double-click to finish · Drag near a manometer port to snap',
   extRef    : 'Click to add points · Double-click to finish · Drag near a port to snap',
   intRef    : 'Click to add points · Double-click to finish · Drag near a port to snap',
+  ethernet  : 'Network Communication: click to add points · Double-click to finish · End squares hold start / end labels',
   seal      : 'Click & drag to draw temporary seal ellipse',
   manometer : 'Click to place manometer · Enter serial number',
   callout   : 'Click to place text callout · Drag the dot to reposition leader',
@@ -1099,6 +1122,7 @@ const inlineInput = document.getElementById('inline-input');
 const inlineInput2= document.getElementById('inline-input-2');
 const ieRow2      = document.getElementById('ie-row-2');
 const ieTag1      = document.getElementById('ie-tag-1');
+const ieTag2      = document.getElementById('ie-tag-2');
 const zoomDisplay = document.getElementById('zoom-display');
 const projectName = document.getElementById('project-name');
 const statusTool  = document.getElementById('status-tool');
@@ -1207,7 +1231,13 @@ function findSnap(pdfX,pdfY) {
 //  ANNOTATION FACTORIES
 // ─────────────────────────────────────────
 function mkPolyline(type, points) {
-  return {id:uid(), type, points:points.map(p=>({...p})), label:'', location:''};
+  const a = {id:uid(), type, points:points.map(p=>({...p}))};
+  if(type === 'ethernet'){
+    a.startLabel = ''; a.endLabel = '';
+  } else {
+    a.label = ''; a.location = '';
+  }
+  return a;
 }
 function mkBoundary(points) {
   return {id:uid(), type:'boundary', points:points.map(p=>({...p})), label:''};
@@ -1282,10 +1312,11 @@ function mkCompass(cx,cy,r,rot){
 function getKeyItems(){
   const types=new Set(annotations.filter(a=>a.type!=='key').map(a=>a.type));
   const items=[];
-  if(types.has('boundary'))  items.push({style:'line',color:'#9b27af',w:3.5, label:'Tested Boundary'});
+  if(types.has('boundary'))  items.push({style:'line',color:'#9b27af',w:3.5, label:'Test Boundary'});
   if(types.has('fan'))       items.push({style:'line',color:'#e53935',w:3.5, label:'Blower Door Fan'});
   if(types.has('extRef'))    items.push({style:'line',color:'#2e7d32',w:3.5, label:'Envelope Reference (Ext)'});
   if(types.has('intRef'))    items.push({style:'line',color:'#1565c0',w:3.5, label:'Envelope Reference (Int)',arrow:true});
+  if(types.has('ethernet'))  items.push({style:'line',color:'#f9a825',w:3,   label:'Network Communication'});
   if(types.has('seal'))      items.push({style:'dashed',color:'#e53935',w:2, label:'Temporary Seal Area'});
   if(types.has('manometer')) items.push({style:'box',  color:'#9b27af',fill:'#f3e5f5',label:'Manometer'});
   if(types.has('callout'))   items.push({style:'box',  color:'#f9a825',fill:'#fff9c4',label:'Text Callout'});
@@ -1343,12 +1374,16 @@ function buildSummary(anns, conns){
   const extRows    = anns.filter(a=>a.type==='extRef').map(a=>({label:(a.label||'').trim(),location:(a.location||'').trim()}));
   const intRows    = anns.filter(a=>a.type==='intRef').map(a=>({label:(a.label||'').trim(),location:(a.location||'').trim()}));
   const boundRows  = anns.filter(a=>a.type==='boundary').map(a=>({label:(a.label||'').trim()}));
-  return {manos:manoRows, fans:fanRows, extRefs:extRows, intRefs:intRows, boundaries:boundRows};
+  const ethRows    = anns.filter(a=>a.type==='ethernet').map(a=>({
+    startLabel:(a.startLabel||'').trim(),
+    endLabel:  (a.endLabel  ||'').trim(),
+  }));
+  return {manos:manoRows, fans:fanRows, extRefs:extRows, intRefs:intRows, boundaries:boundRows, ethernets:ethRows};
 }
 // Any labeled content at all?
 function summaryHasContent(s){
   s = s || buildSummary();
-  return s.manos.length || s.fans.length || s.extRefs.length || s.intRefs.length || s.boundaries.length;
+  return s.manos.length || s.fans.length || s.extRefs.length || s.intRefs.length || s.boundaries.length || s.ethernets.length;
 }
 
 // ── Summary layout constants, expressed at the reference width SUMMARY_W_DEFAULT.
@@ -1379,7 +1414,8 @@ function getSummaryLayout(aOrSF){
   h += lineSect(s.fans);
   h += lineSect(s.extRefs);
   h += lineSect(s.intRefs);
-  // Only include a Tested Boundary section if MORE than one boundary exists.
+  h += lineSect(s.ethernets);
+  // Only include a Test Boundary section if MORE than one boundary exists.
   // A single boundary is the trivial case (the whole enclosure) and is not worth
   // a row in the summary.
   if(s.boundaries.length > 1){
@@ -1513,10 +1549,24 @@ function drawSummaryTable(ctx, x, y, w, sf){
   lineSection('Exterior Envelope Reference Lines', s.extRefs);
   lineSection('Interior Envelope Reference Lines', s.intRefs);
 
-  // Tested Boundary: only show when more than one exists — a single boundary
+  // Network Communications — uses start/end labels rather than label/location.
+  if(s.ethernets.length){
+    sectionHeader('Network Communications');
+    const cols = [
+      {label:'Start', widthFrac:0.5},
+      {label:'End',   widthFrac:0.5},
+    ];
+    colHeader(cols);
+    s.ethernets.forEach((r,i)=>{
+      row([r.startLabel || '(unlabeled)', r.endLabel || '(unlabeled)'], cols, {zebra:(i%2===1)});
+    });
+    cy += SUM_GAP*sf;
+  }
+
+  // Test Boundary: only show when more than one exists — a single boundary
   // is implied, not worth a row.
   if(s.boundaries.length > 1){
-    sectionHeader('Tested Boundaries');
+    sectionHeader('Test Boundaries');
     const cols = [{label:'Label', widthFrac:1.0}];
     colHeader(cols);
     s.boundaries.forEach((r,i)=>{
@@ -1574,7 +1624,7 @@ function ptInRect(px,py,rx,ry,rw,rh){return px>=rx&&px<=rx+rw&&py>=ry&&py<=ry+rh
 function getBBox(a) {
   switch(a.type){
     case 'boundary':
-    case 'fan': case 'extRef': case 'intRef': {
+    case 'fan': case 'extRef': case 'intRef': case 'ethernet': {
       if(!a.points||!a.points.length) return {x:0,y:0,w:1,h:1};
       let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;
       for(const p of a.points){x0=Math.min(x0,p.x);y0=Math.min(y0,p.y);x1=Math.max(x1,p.x);y1=Math.max(y1,p.y);}
@@ -1600,7 +1650,7 @@ function hitTest(a, px, py) {
   switch(a.type){
     case 'boundary':
       return ptNearPolyline(px,py,a.points,true,t);
-    case 'fan': case 'extRef': case 'intRef':
+    case 'fan': case 'extRef': case 'intRef': case 'ethernet':
       return ptNearPolyline(px,py,a.points,false,t);
     case 'seal': {
       const nx=(px-a.cx)/a.rx, ny=(py-a.cy)/a.ry, d=Math.sqrt(nx*nx+ny*ny);
@@ -1794,8 +1844,8 @@ function drawBoundary(ctx,a,sel){
 
 function drawPolyline(ctx,a,sel){
   if(!a.points||a.points.length<2) return;
-  const colors={fan:'#e53935',extRef:'#2e7d32',intRef:'#1565c0'};
-  const widths ={fan:3.5,extRef:3.5,intRef:3.5};
+  const colors={fan:'#e53935',extRef:'#2e7d32',intRef:'#1565c0',ethernet:'#f9a825'};
+  const widths ={fan:3.5,extRef:3.5,intRef:3.5,ethernet:3};
   // In exported PNG/PDF, fan and reference lines appear as hairlines — double their
   // stroke width so they read clearly at print scale.
   const isExport = ctx.canvas !== canvas;
@@ -1818,8 +1868,126 @@ function drawPolyline(ctx,a,sel){
     for(const p of a.points){ctx.beginPath();ctx.arc(p.x,p.y,5/scale,0,Math.PI*2);ctx.fill();}
   }
   ctx.restore();
-  const lineColors={fan:'#e53935',extRef:'#2e7d32',intRef:'#1565c0'};
-  drawLineLabel(ctx,a,lineColors[a.type]||'#333');
+  if(a.type==='ethernet'){
+    // Outward-pointing arrowheads at each endpoint (so it reads as an
+    // "interface plug" at both ends of the comms line).
+    if(a.points.length>=2){
+      const n = a.points.length;
+      const p0=a.points[0], p1=a.points[1];
+      const pn=a.points[n-1], pp=a.points[n-2];
+      // drawArrowhead draws the head at (x2,y2) facing away from (x1,y1).
+      drawArrowhead(ctx, p1.x, p1.y, p0.x, p0.y, c, lw);
+      drawArrowhead(ctx, pp.x, pp.y, pn.x, pn.y, c, lw);
+    }
+    drawEthernetEndpoints(ctx, a);
+  } else {
+    const lineColors={fan:'#e53935',extRef:'#2e7d32',intRef:'#1565c0'};
+    drawLineLabel(ctx,a,lineColors[a.type]||'#333');
+  }
+}
+
+// ─────────────────────────────────────────
+//  ETHERNET ENDPOINT SQUARES
+//  Always-visible label-bearing squares positioned ~10% along the line
+//  from each end (so the actual endpoint stays visible & grabbable for
+//  resizing). Auto-size to fit the label text; show as a small empty
+//  marker if no label is set yet. Drawn in screen-space units so they
+//  remain a consistent size at any zoom.
+// ─────────────────────────────────────────
+const ETH_LABEL_INSET = 0.10;  // fraction of the first/last segment to inset the label
+function ethEndAnchor(points, which){
+  if(!points || points.length < 2) return null;
+  if(which === 'start'){
+    const p0 = points[0], p1 = points[1];
+    return {x: p0.x + ETH_LABEL_INSET*(p1.x - p0.x),
+            y: p0.y + ETH_LABEL_INSET*(p1.y - p0.y)};
+  } else {
+    const n = points.length;
+    const pn = points[n-1], pp = points[n-2];
+    return {x: pn.x + ETH_LABEL_INSET*(pp.x - pn.x),
+            y: pn.y + ETH_LABEL_INSET*(pp.y - pn.y)};
+  }
+}
+// Endpoint label sizing — kept in PDF space so the squares scale with zoom
+// and follow the same readability gate as manometer/device/callout labels.
+const ETH_LABEL_FONT     = 12;  // PDF units
+const ETH_LABEL_PAD_X    = 10;  // PDF units
+const ETH_LABEL_PAD_Y    = 8;   // PDF units
+const ETH_LABEL_MIN_BOX  = 14;  // PDF units (empty marker square)
+
+function drawEthernetEndpoints(ctx, a){
+  if(!a.points || a.points.length < 2) return;
+  const isExport = ctx.canvas !== canvas;
+  const exportMul = isExport ? 2 : 1;
+  const startA = ethEndAnchor(a.points, 'start');
+  const endA   = ethEndAnchor(a.points, 'end');
+  const showLabels = shouldShowInlineLabel(ETH_LABEL_FONT);
+  const ends = [
+    {anchor:startA, label:(a.startLabel||'').trim()},
+    {anchor:endA,   label:(a.endLabel||'').trim()},
+  ];
+  ctx.save();
+  for(const e of ends){
+    ctx.font = `bold ${ETH_LABEL_FONT}px Arial`;
+    let w, h;
+    if(e.label && showLabels){
+      const tw = ctx.measureText(e.label).width;
+      w = tw + ETH_LABEL_PAD_X;
+      h = ETH_LABEL_FONT + ETH_LABEL_PAD_Y;
+    } else {
+      // Empty (no label) OR labels hidden by zoom: draw the small marker
+      // square at the anchor so the user always sees where the endpoint lives.
+      w = ETH_LABEL_MIN_BOX; h = ETH_LABEL_MIN_BOX;
+    }
+    const rx = e.anchor.x - w/2, ry = e.anchor.y - h/2;
+    ctx.fillStyle = '#fff9c4';
+    ctx.strokeStyle = '#a16207';
+    ctx.lineWidth = 1.6 * exportMul / scale;
+    ctx.fillRect(rx, ry, w, h);
+    ctx.strokeRect(rx, ry, w, h);
+    if(e.label && showLabels){
+      ctx.fillStyle = '#5d4037';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(e.label, e.anchor.x, e.anchor.y);
+    }
+  }
+  // Hover chip when labels are hidden by zoom — surface both endpoints in
+  // a single chip anchored on the line's midpoint.
+  if(!showLabels && a.id===hoveredId){
+    const sLbl = (a.startLabel||'').trim();
+    const eLbl = (a.endLabel||'').trim();
+    if(sLbl || eLbl){
+      const chip = `${sLbl||'—'}  ↔  ${eLbl||'—'}`;
+      // Pick the line's midpoint in PDF space for the chip anchor.
+      let mx=0, my=0;
+      for(const p of a.points){ mx+=p.x; my+=p.y; }
+      mx/=a.points.length; my/=a.points.length;
+      drawHoverChip(ctx, mx, my - 8, chip);
+    }
+  }
+  ctx.restore();
+}
+
+// Measure the rendered ethernet endpoint square (in PDF units) at its inset
+// anchor position, so dbl-click hit-testing matches what's drawn.
+// Returns null for non-ethernet annotations or degenerate lines.
+function getEthernetEndRect(a, which){
+  if(a.type !== 'ethernet' || !a.points || a.points.length < 2) return null;
+  const anchor = ethEndAnchor(a.points, which);
+  if(!anchor) return null;
+  const label = ((which === 'start' ? a.startLabel : a.endLabel) || '').trim();
+  const showLabels = shouldShowInlineLabel(ETH_LABEL_FONT);
+  let w, h;
+  if(label && showLabels){
+    _measureCtx.font = `bold ${ETH_LABEL_FONT}px Arial`;
+    const tw = _measureCtx.measureText(label).width;
+    w = tw + ETH_LABEL_PAD_X;
+    h = ETH_LABEL_FONT + ETH_LABEL_PAD_Y;
+  } else {
+    w = ETH_LABEL_MIN_BOX; h = ETH_LABEL_MIN_BOX;
+  }
+  return {x:anchor.x - w/2, y:anchor.y - h/2, w, h};
 }
 
 function drawSeal(ctx,a,sel){
@@ -1857,6 +2025,51 @@ function drawResizeHandle(ctx, x, y){
   ctx.stroke();
   ctx.restore();
 }
+// True when an inline-rendered text label is large enough on screen to read.
+// Below ~6.5 effective screen px, labels become unreadable noise — hide them
+// and surface the value via hover instead. Used by labelable icons (manometer,
+// device, callout) to gate their inline-text rendering on zoom.
+const INLINE_LABEL_MIN_PX = 6.5;
+function shouldShowInlineLabel(pdfFontSize){
+  return pdfFontSize * scale >= INLINE_LABEL_MIN_PX;
+}
+
+// Tooltip-style chip rendered above an icon when its inline label is hidden
+// due to zoom-out and the cursor is hovering the icon. Drawn in screen-space
+// units so it stays a consistent size at any zoom. Skipped during exports.
+function drawHoverChip(ctx, cx, topY, label){
+  if(!label) return;
+  if(ctx.canvas !== canvas) return;  // hover chip is interactive UI only
+  const s = 1/scale;
+  const fs = 13*s;
+  ctx.save();
+  ctx.font = `bold ${fs}px Arial`;
+  const padX = 8*s, padY = 5*s, gap = 8*s, radius = 4*s;
+  const tw = ctx.measureText(label).width;
+  const w = tw + padX*2;
+  const h = fs + padY*2;
+  const x = cx - w/2;
+  const y = topY - gap - h;
+  // Drop shadow
+  ctx.fillStyle = 'rgba(0,0,0,0.20)';
+  if(ctx.roundRect){ ctx.beginPath(); ctx.roundRect(x+2*s, y+2*s, w, h, radius); ctx.fill(); }
+  // Background
+  ctx.fillStyle = '#1a1a2e';
+  ctx.strokeStyle = '#c99dff';
+  ctx.lineWidth = 1.5*s;
+  if(ctx.roundRect){
+    ctx.beginPath(); ctx.roundRect(x, y, w, h, radius); ctx.fill(); ctx.stroke();
+  } else {
+    ctx.fillRect(x, y, w, h); ctx.strokeRect(x, y, w, h);
+  }
+  // Text
+  ctx.fillStyle = '#fff';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(label, cx, y + h/2);
+  ctx.restore();
+}
+
 // Is point within the resize handle at (hx,hy)?  (PDF-space)
 function ptInResizeHandle(px, py, hx, hy){
   const s = (RESIZE_HANDLE_PX + 3) / scale;  // +3 for easier grabbing
@@ -1884,13 +2097,19 @@ function drawManometer(ctx,a,sel){
   ctx.beginPath(); ctx.moveTo(x+w*0.5,y+h*0.28); ctx.lineTo(x+w*0.5,y+h); ctx.stroke();
   // Text is sized in PDF-space (like the manometer body) so it scales with
   // both zoom and resize. Using /scale here would "lock" text to a fixed
-  // screen size and break proportions as you zoom.
+  // screen size and break proportions as you zoom. When effective screen
+  // size drops below the readability threshold, hide the text — the user
+  // can still hover the icon to see the serial via a tooltip chip.
+  const showSerial = shouldShowInlineLabel(11*s);
+  const showChannels = shouldShowInlineLabel(13*s);
   ctx.fillStyle='#4a148c'; ctx.font=`bold ${11*s}px Arial`;
   ctx.textAlign='center'; ctx.textBaseline='middle';
-  ctx.fillText(serial||'——————',x+w/2,y+h*0.15);
+  if(showSerial) ctx.fillText(serial||'——————',x+w/2,y+h*0.15);
   ctx.font=`bold ${13*s}px Arial`;
-  ctx.fillText('A',x+w*0.25,y+h*0.54);
-  ctx.fillText('B',x+w*0.75,y+h*0.54);
+  if(showChannels){
+    ctx.fillText('A',x+w*0.25,y+h*0.54);
+    ctx.fillText('B',x+w*0.75,y+h*0.54);
+  }
   // Port circles — radius in PDF space so they scale with the manometer body
   // (stroke width stays in screen px so the outline is consistent at any zoom)
   ctx.fillStyle='white'; ctx.strokeStyle='#9b27af'; ctx.lineWidth=1.5*exportMul/scale;
@@ -1900,6 +2119,10 @@ function drawManometer(ctx,a,sel){
   }
   // Resize handle (bottom-right corner) when selected
   if(sel) drawResizeHandle(ctx, x+w, y+h);
+  // Hover chip surfacing the serial when the inline text is too small to read
+  if(!showSerial && a.id===hoveredId && (serial||'').trim()){
+    drawHoverChip(ctx, x+w/2, y, serial.trim());
+  }
   ctx.restore();
 }
 
@@ -1920,12 +2143,24 @@ function drawCallout(ctx,a,sel){
   // Body (rounded box) — fill/size in PDF space so it scales with zoom and resize
   ctx.fillStyle='#fff9c4'; ctx.strokeStyle='#f9a825'; ctx.lineWidth=2/scale;
   roundRect(ctx,a.x,a.y,a.w,h,4*sf); ctx.fill(); ctx.stroke();
-  // Text — PDF-space font so it scales with the box
-  ctx.fillStyle='#5d4037'; ctx.font=`${11*sf}px Arial`;
-  ctx.textAlign='left'; ctx.textBaseline='top';
-  wrapText(ctx,a.text,a.w-2*padX,a.x+padX,a.y+padY,lineH);
+  // Text — PDF-space font so it scales with the box. Hide when zoom drops the
+  // effective screen size below the readability threshold; the user can hover
+  // to see the note via a tooltip chip.
+  const showText = shouldShowInlineLabel(11*sf);
+  if(showText){
+    ctx.fillStyle='#5d4037'; ctx.font=`${11*sf}px Arial`;
+    ctx.textAlign='left'; ctx.textBaseline='top';
+    wrapText(ctx,a.text,a.w-2*padX,a.x+padX,a.y+padY,lineH);
+  }
   // Resize handle (BR corner) when selected
   if(sel) drawResizeHandle(ctx, a.x+a.w, a.y+h);
+  // Hover chip surfacing the note when the inline text is hidden
+  if(!showText && a.id===hoveredId && (a.text||'').trim()){
+    // Show first ~60 chars as a single-line preview to keep the chip compact
+    const preview = (a.text||'').replace(/\s+/g,' ').trim();
+    const trimmed = preview.length > 60 ? preview.slice(0,57)+'…' : preview;
+    drawHoverChip(ctx, a.x+a.w/2, a.y, trimmed);
+  }
   ctx.restore();
 }
 
@@ -1993,15 +2228,23 @@ function drawDevice(ctx,a,sel){
   ctx.beginPath(); ctx.arc(x+5*sf, dotY, dotR, 0, Math.PI*2); ctx.fill();
   ctx.fillStyle = '#10b981';
   ctx.beginPath(); ctx.arc(x+10*sf, dotY, dotR, 0, Math.PI*2); ctx.fill();
-  // Label (in PDF-space so it scales with the box)
-  ctx.fillStyle = '#fff';
-  ctx.font = `bold ${10*sf}px Arial`;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
+  // Label (in PDF-space so it scales with the box). Hide when too small to
+  // read on screen — surface via hover chip instead.
   const lbl = (a.label||'').trim() || 'Device';
-  ctx.fillText(lbl, x + w*0.55, y + h*0.62);
+  const showLabel = shouldShowInlineLabel(10*sf);
+  if(showLabel){
+    ctx.fillStyle = '#fff';
+    ctx.font = `bold ${10*sf}px Arial`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(lbl, x + w*0.55, y + h*0.62);
+  }
   // Resize handle
   if(sel) drawResizeHandle(ctx, x+w, y+h);
+  // Hover chip when label is hidden by zoom
+  if(!showLabel && a.id===hoveredId){
+    drawHoverChip(ctx, x+w/2, y, lbl);
+  }
   ctx.restore();
 }
 
@@ -2046,7 +2289,7 @@ function drawKey(ctx,a,sel){
       ctx.strokeStyle=item.color; ctx.lineWidth=item.w*sf; ctx.lineCap='round';
       if(item.style==='dashed') ctx.setLineDash([7*sf,4*sf]);
       // Tested boundary entry: add the signature orange glow
-      if(item.label==='Tested Boundary'){ ctx.shadowColor='#ff9800'; ctx.shadowBlur=10*sf; }
+      if(item.label==='Test Boundary'){ ctx.shadowColor='#ff9800'; ctx.shadowBlur=10*sf; }
       ctx.beginPath(); ctx.moveTo(sx,iy); ctx.lineTo(ex,iy); ctx.stroke();
       ctx.shadowBlur=0;
       ctx.setLineDash([]); ctx.lineCap='butt';
@@ -2275,7 +2518,7 @@ function getCompassRotHandle(a){
 function drawAnnotation(ctx,a,sel){
   switch(a.type){
     case 'boundary':  drawBoundary(ctx,a,sel); break;
-    case 'fan': case 'extRef': case 'intRef': drawPolyline(ctx,a,sel); break;
+    case 'fan': case 'extRef': case 'intRef': case 'ethernet': drawPolyline(ctx,a,sel); break;
     case 'seal':      drawSeal(ctx,a,sel); break;
     case 'manometer': drawManometer(ctx,a,sel); break;
     case 'callout':   drawCallout(ctx,a,sel); break;
@@ -2300,8 +2543,8 @@ function drawPreview(ctx){
   ctx.globalAlpha=0.7;
 
   if(isBoundary||isLine){
-    const colors={boundary:'#9b27af',fan:'#e53935',extRef:'#2e7d32',intRef:'#1565c0'};
-    const widths ={boundary:3.5,fan:3.5,extRef:3.5,intRef:3.5};
+    const colors={boundary:'#9b27af',fan:'#e53935',extRef:'#2e7d32',intRef:'#1565c0',ethernet:'#f9a825'};
+    const widths ={boundary:3.5,fan:3.5,extRef:3.5,intRef:3.5,ethernet:3};
     const c=colors[tool], lw=widths[tool];
     if(drawPts.length>0){
       ctx.strokeStyle=c; ctx.lineWidth=lw/scale; ctx.lineCap='round'; ctx.lineJoin='round';
@@ -2401,10 +2644,12 @@ function commitPolyline(){
     if(Math.hypot(last.x-prev.x,last.y-prev.y)<3/scale) drawPts.pop();
   }
   let created=null;
+  const wasEthernet = tool === 'ethernet';
   if(drawPts.length>=2){
     saveHistory();
     created=mkPolyline(tool,drawPts);
-    if(startSnap)
+    // Manometer-port connection only applies to snap-eligible tools.
+    if(startSnap && SNAP_LINE_TOOLS.has(tool))
       connections.push({lineId:created.id,ep:0,manoId:startSnap.manoId,portKey:startSnap.portKey});
     annotations.push(created); selected=created.id;
   }
@@ -2412,7 +2657,11 @@ function commitPolyline(){
   setTool('select');
   if(created){
     const sc=lineLabelCanvasPos(created);
-    openEditor(created.id,'label',sc.x,sc.y,'', 'location','', 'Label');
+    if(wasEthernet){
+      openEditor(created.id,'startLabel',sc.x,sc.y,'', 'endLabel','', 'Start', 'End');
+    } else {
+      openEditor(created.id,'label',sc.x,sc.y,'', 'location','', 'Label');
+    }
   }
 }
 
@@ -2439,8 +2688,8 @@ function setTool(t){
   document.querySelectorAll('.tb-btn[data-tool]').forEach(b=>{
     b.classList.toggle('active',b.dataset.tool===t);
   });
-  const names={select:'Select',boundary:'Tested Boundary',fan:'Blower Door Fan',
-    extRef:'Ext. Envelope Ref',intRef:'Int. Envelope Ref',seal:'Temp Seal',
+  const names={select:'Select',boundary:'Test Boundary',fan:'Blower Door Fan',
+    extRef:'Ext. Envelope Ref',intRef:'Int. Envelope Ref',ethernet:'Network Communication',seal:'Temp Seal',
     manometer:'Manometer',callout:'Text Callout',computer:'Computer',device:'Device',
     key:'Place Key',summary:'Place Summary',compass:'Compass Rose'};
   statusTool.textContent=names[t]||t;
@@ -2454,17 +2703,20 @@ function setTool(t){
 // ─────────────────────────────────────────
 // openEditor supports either single-field (legacy) or dual-field mode.
 // Signatures:
-//   openEditor(annId, field, canvasX, canvasY, val)                    — single
-//   openEditor(annId, field, canvasX, canvasY, val, field2, val2, tag1)— dual (field2/val2 optional 2nd field; tag1 overrides first-row label)
-function openEditor(annId,field,canvasX,canvasY,val,field2,val2,tag1){
+//   openEditor(annId, field, canvasX, canvasY, val)                          — single
+//   openEditor(annId, field, canvasX, canvasY, val, field2, val2, tag1)      — dual; tag1 overrides first-row label
+//   openEditor(annId, field, canvasX, canvasY, val, field2, val2, tag1, tag2)— dual; tag2 overrides second-row label (defaults to "Location")
+function openEditor(annId,field,canvasX,canvasY,val,field2,val2,tag1,tag2){
   editingId=annId; editingField=field; editingField2=field2||null;
   ieTag1.textContent = tag1 || (field==='serial' ? 'Serial' : (field==='text' ? 'Note' : 'Label'));
   inlineInput.value=val??'';
   if(editingField2){
     ieRow2.style.display='flex';
+    if(ieTag2) ieTag2.textContent = tag2 || 'Location';
     inlineInput2.value=val2??'';
   } else {
     ieRow2.style.display='none';
+    if(ieTag2) ieTag2.textContent = 'Location';
     inlineInput2.value='';
   }
   const cr=canvas.getBoundingClientRect();
@@ -2480,10 +2732,12 @@ function closeEditor(commit){
     if(a){
       saveHistory();
       const setField = (field, val) => {
-        if(field==='serial')   a.serial=val;
-        else if(field==='text')a.text=val;
-        else if(field==='label')a.label=val;
-        else if(field==='location')a.location=val;
+        if(field==='serial')          a.serial=val;
+        else if(field==='text')       a.text=val;
+        else if(field==='label')      a.label=val;
+        else if(field==='location')   a.location=val;
+        else if(field==='startLabel') a.startLabel=val;
+        else if(field==='endLabel')   a.endLabel=val;
       };
       setField(editingField, inlineInput.value);
       if(editingField2) setField(editingField2, inlineInput2.value);
@@ -2650,8 +2904,8 @@ function onMouseDown(e){
   if(tool==='boundary'||LINE_TOOLS.has(tool)){
     if(!drawing){
       drawing=true;
-      // Snap first point for line tools
-      const snap=LINE_TOOLS.has(tool)?findSnap(pt.x,pt.y):null;
+      // Snap first point for snap-eligible line tools (ethernet excluded)
+      const snap=SNAP_LINE_TOOLS.has(tool)?findSnap(pt.x,pt.y):null;
       startSnap=snap||null;
       drawPts=[snap?{x:snap.x,y:snap.y}:{...pt}];
     } else {
@@ -2660,8 +2914,8 @@ function onMouseDown(e){
         const fc=toCanvas(drawPts[0].x,drawPts[0].y);
         if(Math.hypot(cv.x-fc.x,cv.y-fc.y)<SNAP_R){ commitBoundary(); return; }
       }
-      // Add new point (port snap for line tools; shift = 90° axis snap)
-      const portSnap=LINE_TOOLS.has(tool)?findSnap(pt.x,pt.y):null;
+      // Add new point (port snap for snap-eligible line tools; shift = 90° axis snap)
+      const portSnap=SNAP_LINE_TOOLS.has(tool)?findSnap(pt.x,pt.y):null;
       let np = portSnap?{x:portSnap.x,y:portSnap.y}:{...pt};
       if(shiftDown && !portSnap) np = axisSnap(np, drawPts[drawPts.length-1]);
       drawPts.push(np);
@@ -2864,8 +3118,8 @@ function onMouseMove(e){
   // Track mouse for edge-pan
   lastMouseScreen = cv;
 
-  // Snap detection during line/boundary drawing
-  if(drawing&&(LINE_TOOLS.has(tool))){
+  // Snap detection during line/boundary drawing (only for snap-eligible tools)
+  if(drawing&&(SNAP_LINE_TOOLS.has(tool))){
     snapTarget=findSnap(pt.x,pt.y);
   } else {
     snapTarget=null;
@@ -2881,10 +3135,14 @@ function onMouseMove(e){
   // Update edge-pan velocity
   updateEdgePan(cv.x, cv.y);
 
-  // Hover tracking for line/boundary label chips (only when in select mode and not busy)
+  // Hover tracking for label-related UI (line/boundary chips + zoom-hidden
+  // tooltips on manometer/device/callout). Active only in select mode and
+  // when no other interaction is in progress.
   if(tool==='select' && !panning && !dragging && !drawing && !resizingAnn && !rotatingAnn){
     const hit = findHit(pt.x, pt.y);
-    const newHover = (hit && (hit.type==='boundary'||hit.type==='fan'||hit.type==='extRef'||hit.type==='intRef'))
+    const newHover = (hit && (hit.type==='boundary'||hit.type==='fan'||hit.type==='extRef'||hit.type==='intRef'
+                              ||hit.type==='manometer'||hit.type==='device'||hit.type==='callout'
+                              ||hit.type==='ethernet'))
       ? hit.id : null;
     if(newHover !== hoveredId){ hoveredId = newHover; }
   } else if(hoveredId){
@@ -2977,6 +3235,22 @@ function onDblClick(e){
       selected=hit.id;
       const sc=lineLabelCanvasPos(hit);
       openEditor(hit.id,'label',sc.x,sc.y,hit.label||'','location',hit.location||'','Label');
+    } else if(hit.type==='ethernet'){
+      selected=hit.id;
+      // If the dblclick landed inside one of the endpoint squares, anchor the
+      // editor on that endpoint so the user sees which one they're editing.
+      // Otherwise default to the line's midpoint and show both fields.
+      const startR = getEthernetEndRect(hit, 'start');
+      const endR   = getEthernetEndRect(hit, 'end');
+      let anchor;
+      if(startR && pt.x>=startR.x && pt.x<=startR.x+startR.w && pt.y>=startR.y && pt.y<=startR.y+startR.h){
+        anchor = toCanvas(hit.points[0].x, hit.points[0].y);
+      } else if(endR && pt.x>=endR.x && pt.x<=endR.x+endR.w && pt.y>=endR.y && pt.y<=endR.y+endR.h){
+        anchor = toCanvas(hit.points[hit.points.length-1].x, hit.points[hit.points.length-1].y);
+      } else {
+        anchor = lineLabelCanvasPos(hit);
+      }
+      openEditor(hit.id,'startLabel',anchor.x,anchor.y,hit.startLabel||'','endLabel',hit.endLabel||'','Start','End');
     }
   }
 }
@@ -3041,7 +3315,8 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape') cancelDrawing();
   const shortcuts={'1':'select','2':'boundary','3':'fan','4':'extRef',
                    '5':'intRef','6':'seal','7':'manometer','8':'callout',
-                   '9':'computer','d':'device','D':'device','0':'key',
+                   '9':'computer','d':'device','D':'device',
+                   'e':'ethernet','E':'ethernet','0':'key',
                    's':'summary','S':'summary','c':'compass','C':'compass'};
   if(shortcuts[e.key] && !e.ctrlKey && !e.metaKey) setTool(shortcuts[e.key]);
 });
@@ -3226,6 +3501,7 @@ function renderSummaryPage(opts){
     h += lineSect(s.fans);
     h += lineSect(s.extRefs);
     h += lineSect(s.intRefs);
+    h += lineSect(s.ethernets);
     if(s.boundaries.length > 1){
       h += SUM_SECT_HDR*sf + SUM_COL_HDR*sf + s.boundaries.length*SUM_ROW*sf + SUM_GAP*sf;
     }
@@ -3327,6 +3603,19 @@ async function exportPDF(){
     alert('PDF export library not loaded. If you are running the offline build, re-run build-offline.py with the latest script so jsPDF gets included.');
     return;
   }
+  // Sync the active page first so its in-memory edits show up when we
+  // inspect pageData[i].annotations to decide which pages to include.
+  persistCurrentPage();
+  // Only export pages that actually have markups — skip blank passthrough
+  // pages so the deliverable stays focused on the test plan.
+  const markedIndices = [];
+  for(let i=0; i<pageData.length; i++){
+    if((pageData[i].annotations||[]).length > 0) markedIndices.push(i);
+  }
+  if(markedIndices.length === 0){
+    alert('No marked-up pages to export. Add at least one annotation before exporting as PDF.');
+    return;
+  }
   const {jsPDF} = window.jspdf;
   let doc = null;
   const addCanvasPage = (off, fmt) => {
@@ -3352,7 +3641,7 @@ async function exportPDF(){
     const dataUrl = off.toDataURL(mime, quality);
     doc.addImage(dataUrl, fmt==='png' ? 'PNG' : 'JPEG', 0, 0, wPts, hPts, undefined, 'FAST');
   };
-  for(let i=0; i<pageData.length; i++){
+  for(const i of markedIndices){
     const off = renderPageToCanvas(i);
     if(!off) continue;
     addCanvasPage(off, 'jpeg');
@@ -3393,6 +3682,133 @@ async function loadImage(file){
   URL.revokeObjectURL(url);
   installPages([{bitmap:bm, w:img.naturalWidth, h:img.naturalHeight,
                  annotations:[], connections:[], history:[], future:[]}], file.name);
+}
+
+// ─────────────────────────────────────────
+//  PROJECT SAVE / LOAD (.atp.json)
+//  Self-contained working session:
+//    - per-page bitmap (JPEG 0.92 dataURL — keeps file sizes manageable)
+//    - per-page annotations + connections (icons stay live & editable)
+//    - project name
+//  Undo/redo history is intentionally not persisted; reopening starts a
+//  fresh history stack so old snapshots can't reference a stale bitmap.
+// ─────────────────────────────────────────
+const ATP_PROJECT_FORMAT  = 'atp-project';
+const ATP_PROJECT_VERSION = 1;
+const ATP_BITMAP_QUALITY  = 0.92;
+
+// Convert an ImageBitmap (or HTMLCanvasElement) to a JPEG dataURL by drawing
+// it onto a same-size canvas. Used at save time only.
+function bitmapToDataURL(bm, w, h){
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  const cx = c.getContext('2d');
+  // White background under JPEG (avoid black where transparent pixels were)
+  cx.fillStyle = '#ffffff';
+  cx.fillRect(0, 0, w, h);
+  cx.drawImage(bm, 0, 0);
+  return c.toDataURL('image/jpeg', ATP_BITMAP_QUALITY);
+}
+
+// Reverse: dataURL → ImageBitmap.
+async function dataURLToBitmap(url){
+  const img = new Image();
+  await new Promise((resolve, reject) => {
+    img.onload = resolve;
+    img.onerror = () => reject(new Error('Bitmap decode failed'));
+    img.src = url;
+  });
+  return await createImageBitmap(img);
+}
+
+async function saveProject(){
+  if(!pageData.length){
+    alert('Open a PDF or image first, then add markups, then save.');
+    return;
+  }
+  // Sync the live page back into pageData before serializing.
+  persistCurrentPage();
+  const projLabel = (projectName.textContent||'').trim() || 'Untitled Project';
+  // Build payload — convert each bitmap to a JPEG dataURL.
+  const payload = {
+    format:  ATP_PROJECT_FORMAT,
+    version: ATP_PROJECT_VERSION,
+    savedAt: new Date().toISOString(),
+    projectName: projLabel,
+    pageIdx,
+    pages: pageData.map(p => ({
+      w: p.w,
+      h: p.h,
+      bitmapDataURL: bitmapToDataURL(p.bitmap, p.w, p.h),
+      annotations: p.annotations || [],
+      connections: p.connections || [],
+    })),
+  };
+  const json = JSON.stringify(payload);
+  const blob = new Blob([json], {type: 'application/json'});
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href     = url;
+  a.download = baseName() + '.atp.json';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 100);
+}
+
+async function loadProject(file){
+  projectName.textContent = 'Loading ' + file.name + ' …';
+  let payload;
+  try {
+    const text = await file.text();
+    payload = JSON.parse(text);
+  } catch(e){
+    alert('Could not read project file — invalid JSON.');
+    projectName.textContent = 'No file loaded — click Open PDF to begin';
+    return;
+  }
+  if(!payload || payload.format !== ATP_PROJECT_FORMAT){
+    alert('That file does not look like an Airtightness Test Planner project (.atp.json).');
+    projectName.textContent = 'No file loaded — click Open PDF to begin';
+    return;
+  }
+  if(payload.version > ATP_PROJECT_VERSION){
+    if(!confirm('This project was saved with a newer version of the planner. Try to open anyway?')){
+      projectName.textContent = 'No file loaded — click Open PDF to begin';
+      return;
+    }
+  }
+  if(!Array.isArray(payload.pages) || payload.pages.length === 0){
+    alert('Project file has no pages.');
+    projectName.textContent = 'No file loaded — click Open PDF to begin';
+    return;
+  }
+  // Decode each page's bitmap and rebuild the in-memory page array.
+  const pages = [];
+  for(let i=0; i<payload.pages.length; i++){
+    projectName.textContent = `Loading ${file.name} — page ${i+1}/${payload.pages.length}…`;
+    const ps = payload.pages[i];
+    let bm;
+    try {
+      bm = await dataURLToBitmap(ps.bitmapDataURL);
+    } catch(e){
+      alert(`Could not decode the bitmap on page ${i+1}.`);
+      projectName.textContent = 'No file loaded — click Open PDF to begin';
+      return;
+    }
+    pages.push({
+      bitmap: bm,
+      w: ps.w,
+      h: ps.h,
+      annotations: ps.annotations || [],
+      connections: ps.connections || [],
+      history: [],
+      future:  [],
+    });
+  }
+  installPages(pages, payload.projectName || file.name);
+  // Restore the saved page index if it's valid for this set of pages.
+  if(typeof payload.pageIdx === 'number' && payload.pageIdx>=0 && payload.pageIdx<pages.length){
+    goToPage(payload.pageIdx);
+  }
 }
 
 function installPages(pages, name){
@@ -3459,6 +3875,7 @@ document.getElementById('btn-rotate').addEventListener('click',rotatePDF);
 document.getElementById('btn-export').addEventListener('click',exportPNG);
 document.getElementById('topbar-export-png').addEventListener('click',exportPNG);
 document.getElementById('topbar-export-pdf').addEventListener('click',exportPDF);
+document.getElementById('topbar-save-project').addEventListener('click',saveProject);
 document.getElementById('btn-prev-page').addEventListener('click',()=>goToPage(pageIdx-1));
 document.getElementById('btn-next-page').addEventListener('click',()=>goToPage(pageIdx+1));
 document.getElementById('btn-help').addEventListener('click',openHelp);
@@ -3472,7 +3889,8 @@ document.querySelectorAll('.tb-btn[data-tool]').forEach(btn=>{
 });
 fileInput.addEventListener('change',e=>{
   const f=e.target.files[0]; if(!f) return;
-  if(f.type==='application/pdf'||f.name.endsWith('.pdf')) loadPDF(f);
+  if(/\.atp\.json$/i.test(f.name)) loadProject(f);
+  else if(f.type==='application/pdf'||f.name.endsWith('.pdf')) loadPDF(f);
   else loadImage(f);
   fileInput.value='';
 });
@@ -3496,7 +3914,8 @@ canvasWrap.addEventListener('dragover',e=>{e.preventDefault();e.dataTransfer.dro
 canvasWrap.addEventListener('drop',e=>{
   e.preventDefault();
   const f=e.dataTransfer.files[0]; if(!f) return;
-  if(f.type==='application/pdf'||f.name.endsWith('.pdf')) loadPDF(f);
+  if(/\.atp\.json$/i.test(f.name)) loadProject(f);
+  else if(f.type==='application/pdf'||f.name.endsWith('.pdf')) loadPDF(f);
   else loadImage(f);
 });
 
