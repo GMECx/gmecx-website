@@ -237,6 +237,25 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:'Segoe UI',Arial,sa
       <line x1="5" y1="10" x2="11" y2="10" stroke="#a16207" stroke-width="1.5" stroke-linecap="round"/>
     </svg>
   </button>
+  <button class="tb-btn" data-tool="computer" title="Computer (testing PC / laptop)">
+    <svg width="22" height="22" viewBox="0 0 24 24">
+      <rect x="2" y="3" width="20" height="14" rx="1.5" fill="#dbeafe" stroke="#1e40af" stroke-width="1.8"/>
+      <rect x="3.5" y="4.5" width="17" height="11" fill="#1e3a8a"/>
+      <rect x="6.5" y="6.5" width="9" height="0.9" fill="#60a5fa"/>
+      <rect x="6.5" y="9" width="6.5" height="0.9" fill="#60a5fa"/>
+      <rect x="6.5" y="11.5" width="8" height="0.9" fill="#60a5fa"/>
+      <rect x="9.5" y="17" width="5" height="2" fill="#1e40af"/>
+      <rect x="6.5" y="19.5" width="11" height="1.6" rx="0.7" fill="#1e40af"/>
+    </svg>
+  </button>
+  <button class="tb-btn" data-tool="device" title="Device (network switch / repeater)">
+    <svg width="22" height="22" viewBox="0 0 24 24">
+      <rect x="1.5" y="8" width="21" height="8" rx="1" fill="#1a1a1a" stroke="#000" stroke-width="1.4"/>
+      <circle cx="4.5" cy="11" r="0.85" fill="#fbbf24"/>
+      <circle cx="7"   cy="11" r="0.85" fill="#10b981"/>
+      <text x="14" y="14" font-size="5" fill="#fff" font-family="Arial" font-weight="bold" text-anchor="start">SW</text>
+    </svg>
+  </button>
   <button class="tb-btn" data-tool="key" title="Place Key / Legend">
     <svg width="22" height="22" viewBox="0 0 24 24">
       <rect x="2" y="3" width="20" height="18" rx="2" fill="white" stroke="#444" stroke-width="1.8"/>
@@ -412,6 +431,20 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:'Segoe UI',Arial,sa
       </tr>
       <tr>
         <td class="tool-cell">
+          <svg width="22" height="22" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="1.5" fill="#dbeafe" stroke="#1e40af" stroke-width="1.8"/><rect x="3.5" y="4.5" width="17" height="11" fill="#1e3a8a"/><rect x="6.5" y="6.5" width="9" height="0.9" fill="#60a5fa"/><rect x="6.5" y="9" width="6.5" height="0.9" fill="#60a5fa"/><rect x="6.5" y="11.5" width="8" height="0.9" fill="#60a5fa"/><rect x="9.5" y="17" width="5" height="2" fill="#1e40af"/><rect x="6.5" y="19.5" width="11" height="1.6" rx="0.7" fill="#1e40af"/></svg>
+          Computer
+        </td>
+        <td>Drops a computer icon — use to mark the PC or laptop running the testing software. No label. Drag a corner to resize.</td>
+      </tr>
+      <tr>
+        <td class="tool-cell">
+          <svg width="22" height="22" viewBox="0 0 24 24"><rect x="1.5" y="8" width="21" height="8" rx="1" fill="#1a1a1a" stroke="#000" stroke-width="1.4"/><circle cx="4.5" cy="11" r="0.85" fill="#fbbf24"/><circle cx="7" cy="11" r="0.85" fill="#10b981"/><text x="14" y="14" font-size="5" fill="#fff" font-family="Arial" font-weight="bold" text-anchor="start">SW</text></svg>
+          Device
+        </td>
+        <td>Drops a small black-box device — use for an ethernet switch, Wi-Fi repeater, or similar. Double-click to label. Drag a corner to resize.</td>
+      </tr>
+      <tr>
+        <td class="tool-cell">
           <svg width="22" height="22" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="2" fill="white" stroke="#444" stroke-width="1.8"/><line x1="2" y1="8" x2="22" y2="8" stroke="#444" stroke-width="1.5"/><text x="12" y="7" font-size="4" fill="#222" font-family="Arial" font-weight="bold" text-anchor="middle">KEY</text><line x1="5" y1="12" x2="10" y2="12" stroke="#9b27af" stroke-width="1.8"/><line x1="5" y1="16" x2="10" y2="16" stroke="#e53935" stroke-width="1.8"/><line x1="5" y1="20" x2="10" y2="20" stroke="#2e7d32" stroke-width="1.8"/></svg>
           Place Key / Legend
         </td>
@@ -442,7 +475,7 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:'Segoe UI',Arial,sa
       <tr><td>Delete / Backspace</td><td>While drawing: remove the last point placed. Otherwise: delete the selected item.</td></tr>
       <tr><td>Ctrl+Z / Ctrl+Y</td><td>Undo / Redo (per page).</td></tr>
       <tr><td>PageUp / PageDown</td><td>Previous / next page.</td></tr>
-      <tr><td>1–0, C, S</td><td>Quick-switch tools: 1 select, 2 boundary, 3 fan, 4 ext ref, 5 int ref, 6 seal, 7 manometer, 8 callout, 0 key, S summary, C compass.</td></tr>
+      <tr><td>1–0, C, S, D</td><td>Quick-switch tools: 1 select, 2 boundary, 3 fan, 4 ext ref, 5 int ref, 6 seal, 7 manometer, 8 callout, 9 computer, D device, 0 key, S summary, C compass.</td></tr>
     </table>
 
     <h2>Exporting</h2>
@@ -948,6 +981,14 @@ pdfjsLib.GlobalWorkerOptions.workerSrc =
 const SNAP_R    = 14;   // snap radius in screen pixels
 const MANO_W    = 120;
 const MANO_H    =  72;
+// Computer (testing PC / laptop). Aspect-locked on resize.
+const COMPUTER_W = 60;
+const COMPUTER_H = 44;
+const COMPUTER_W_MIN = 28;
+// Device (network switch / Wi-Fi repeater / etc.). Aspect-locked on resize.
+const DEVICE_W = 72;
+const DEVICE_H = 22;
+const DEVICE_W_MIN = 36;
 const HIT_TOL   =   8;  // screen pixels for line/edge hit detection
 const MIN_SCALE = 0.03;
 const MAX_SCALE = 20;
@@ -972,6 +1013,8 @@ const TOOL_HINTS = {
   seal      : 'Click & drag to draw temporary seal ellipse',
   manometer : 'Click to place manometer · Enter serial number',
   callout   : 'Click to place text callout · Drag the dot to reposition leader',
+  computer  : 'Click to place a computer (testing PC / laptop) · Drag a corner to resize',
+  device    : 'Click to place a device (ethernet switch / repeater) · Enter label · Drag a corner to resize',
   key       : 'Click to place a KEY / legend box on the plan',
   summary   : 'Click to place a Component Summary table on the plan',
 };
@@ -1210,6 +1253,12 @@ function mkCallout(x,y,text,lx,ly) {
   a.h = getCalloutHeight(a);
   return a;
 }
+function mkComputer(x,y){
+  return {id:uid(), type:'computer', x, y, w:COMPUTER_W, h:COMPUTER_H};
+}
+function mkDevice(x,y,label){
+  return {id:uid(), type:'device', x, y, w:DEVICE_W, h:DEVICE_H, label:label||''};
+}
 function mkKey(x,y) {
   return {id:uid(), type:'key', x, y, w:480, h:0};  // h computed at render
 }
@@ -1240,6 +1289,8 @@ function getKeyItems(){
   if(types.has('seal'))      items.push({style:'dashed',color:'#e53935',w:2, label:'Temporary Seal Area'});
   if(types.has('manometer')) items.push({style:'box',  color:'#9b27af',fill:'#f3e5f5',label:'Manometer'});
   if(types.has('callout'))   items.push({style:'box',  color:'#f9a825',fill:'#fff9c4',label:'Text Callout'});
+  if(types.has('computer'))  items.push({style:'computer',label:'Computer'});
+  if(types.has('device'))    items.push({style:'device',  label:'Device'});
   return items;
 }
 // Key dimensions in PDF pixels (not scaled by zoom)
@@ -1532,6 +1583,8 @@ function getBBox(a) {
     case 'seal':      return {x:a.cx-a.rx,y:a.cy-a.ry,w:a.rx*2,h:a.ry*2};
     case 'manometer': return {x:a.x,y:a.y,w:a.w,h:a.h};
     case 'callout':   return {x:a.x,y:a.y,w:a.w,h:getCalloutHeight(a)};
+    case 'computer':  return {x:a.x,y:a.y,w:a.w,h:a.h};
+    case 'device':    return {x:a.x,y:a.y,w:a.w,h:a.h};
     case 'key':       return {x:a.x,y:a.y,w:a.w,h:getKeyHeight(a)};
     case 'summary':   return {x:a.x,y:a.y,w:a.w,h:getSummaryHeight(a)};
     case 'compass':   return {x:a.cx-a.r,y:a.cy-a.r,w:a.r*2,h:a.r*2};
@@ -1557,6 +1610,8 @@ function hitTest(a, px, py) {
     case 'callout': { const ch=getCalloutHeight(a);
                       return ptInRect(px,py,a.x,a.y,a.w,ch)||
                              ptSegDist(px,py,a.x+a.w/2,a.y+ch,a.lx,a.ly)<t; }
+    case 'computer': return ptInRect(px,py,a.x,a.y,a.w,a.h);
+    case 'device':   return ptInRect(px,py,a.x,a.y,a.w,a.h);
     case 'key':       return ptInRect(px,py,a.x,a.y,a.w,getKeyHeight(a));
     case 'summary':   return ptInRect(px,py,a.x,a.y,a.w,getSummaryHeight(a));
     case 'compass':   return Math.hypot(px-a.cx,py-a.cy) < a.r * 1.15;
@@ -1874,6 +1929,82 @@ function drawCallout(ctx,a,sel){
   ctx.restore();
 }
 
+// ─────────────────────────────────────────
+//  COMPUTER (testing PC / laptop) — no label, aspect-locked.
+// ─────────────────────────────────────────
+function drawComputer(ctx,a,sel){
+  const {x,y,w,h} = a;
+  const sf = h / COMPUTER_H;
+  const isExport = ctx.canvas !== canvas;
+  const exportMul = isExport ? 2 : 1;
+  ctx.save();
+  selGlow(ctx,sel);
+  // Monitor body
+  ctx.fillStyle = '#dbeafe';
+  ctx.strokeStyle = '#1e40af';
+  ctx.lineWidth = 2*exportMul/scale;
+  const screenH = h*0.74;
+  roundRect(ctx, x, y, w, screenH, 3*sf);
+  ctx.fill(); ctx.stroke();
+  ctx.shadowBlur=0;
+  // Screen interior (darker)
+  ctx.fillStyle = '#1e3a8a';
+  const sp = 3*sf;
+  ctx.fillRect(x+sp, y+sp, w-2*sp, screenH-2*sp);
+  // Screen-content hint lines
+  ctx.fillStyle = '#60a5fa';
+  ctx.fillRect(x+sp+3*sf, y+sp+3*sf, (w-2*sp-6*sf)*0.65, Math.max(1, 1.2*sf));
+  ctx.fillRect(x+sp+3*sf, y+sp+7*sf, (w-2*sp-6*sf)*0.45, Math.max(1, 1.2*sf));
+  ctx.fillRect(x+sp+3*sf, y+sp+11*sf, (w-2*sp-6*sf)*0.55, Math.max(1, 1.2*sf));
+  // Stand
+  ctx.fillStyle = '#1e40af';
+  const standW = w*0.32, standH = h*0.13;
+  ctx.fillRect(x+(w-standW)/2, y+screenH, standW, standH);
+  // Base
+  const baseW = w*0.66, baseH = h*0.07;
+  roundRect(ctx, x+(w-baseW)/2, y+h-baseH, baseW, baseH, baseH*0.5);
+  ctx.fill();
+  // Resize handle
+  if(sel) drawResizeHandle(ctx, x+w, y+h);
+  ctx.restore();
+}
+
+// ─────────────────────────────────────────
+//  DEVICE (ethernet switch / Wi-Fi repeater / similar) — labelable, aspect-locked.
+// ─────────────────────────────────────────
+function drawDevice(ctx,a,sel){
+  const {x,y,w,h} = a;
+  const sf = h / DEVICE_H;
+  const isExport = ctx.canvas !== canvas;
+  const exportMul = isExport ? 2 : 1;
+  ctx.save();
+  selGlow(ctx,sel);
+  // Body
+  ctx.fillStyle = '#1a1a1a';
+  ctx.strokeStyle = '#000';
+  ctx.lineWidth = 1.6*exportMul/scale;
+  roundRect(ctx, x, y, w, h, 2.5*sf);
+  ctx.fill(); ctx.stroke();
+  ctx.shadowBlur=0;
+  // Indicator dots (amber + green)
+  const dotR = 1.6*sf;
+  const dotY = y + h*0.30;
+  ctx.fillStyle = '#fbbf24';
+  ctx.beginPath(); ctx.arc(x+5*sf, dotY, dotR, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = '#10b981';
+  ctx.beginPath(); ctx.arc(x+10*sf, dotY, dotR, 0, Math.PI*2); ctx.fill();
+  // Label (in PDF-space so it scales with the box)
+  ctx.fillStyle = '#fff';
+  ctx.font = `bold ${10*sf}px Arial`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  const lbl = (a.label||'').trim() || 'Device';
+  ctx.fillText(lbl, x + w*0.55, y + h*0.62);
+  // Resize handle
+  if(sel) drawResizeHandle(ctx, x+w, y+h);
+  ctx.restore();
+}
+
 function drawKey(ctx,a,sel){
   const items=getKeyItems();
   const sf = getKeySF(a);
@@ -1928,6 +2059,34 @@ function drawKey(ctx,a,sel){
       ctx.fillRect(sx,iy-11*sf,60*sf,22*sf); ctx.strokeRect(sx,iy-11*sf,60*sf,22*sf);
       ctx.fillStyle=item.color; ctx.font=`bold ${10*sf}px Arial`; ctx.textAlign='center'; ctx.textBaseline='middle';
       ctx.fillText(item.label==='Manometer'?'000467':'Note',sx+30*sf,iy);
+    } else if(item.style==='computer'){
+      // Mini computer glyph sized to the legend slot.
+      const bw = 60*sf, bh = 22*sf;
+      const sxL = sx, syL = iy - bh/2;
+      const screenH = bh*0.74;
+      ctx.fillStyle='#dbeafe'; ctx.strokeStyle='#1e40af'; ctx.lineWidth=1.4*sf;
+      roundRect(ctx, sxL, syL, bw, screenH, 2*sf); ctx.fill(); ctx.stroke();
+      ctx.fillStyle='#1e3a8a';
+      ctx.fillRect(sxL+2*sf, syL+2*sf, bw-4*sf, screenH-4*sf);
+      ctx.fillStyle='#1e40af';
+      const standW=bw*0.32, standH=bh*0.13;
+      ctx.fillRect(sxL+(bw-standW)/2, syL+screenH, standW, standH);
+      const baseW=bw*0.66, baseH=bh*0.07;
+      roundRect(ctx, sxL+(bw-baseW)/2, syL+bh-baseH, baseW, baseH, baseH*0.5);
+      ctx.fill();
+    } else if(item.style==='device'){
+      // Mini device glyph sized to the legend slot.
+      const bw = 60*sf, bh = 14*sf;
+      const sxL = sx, syL = iy - bh/2;
+      ctx.fillStyle='#1a1a1a'; ctx.strokeStyle='#000'; ctx.lineWidth=1.2*sf;
+      roundRect(ctx, sxL, syL, bw, bh, 2*sf); ctx.fill(); ctx.stroke();
+      const dotR = 1.3*sf;
+      ctx.fillStyle='#fbbf24';
+      ctx.beginPath(); ctx.arc(sxL+5*sf, syL+bh*0.3, dotR, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle='#10b981';
+      ctx.beginPath(); ctx.arc(sxL+9*sf, syL+bh*0.3, dotR, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle='#fff'; ctx.font=`bold ${7*sf}px Arial`; ctx.textAlign='center'; ctx.textBaseline='middle';
+      ctx.fillText('SW', sxL+bw*0.55, syL+bh*0.62);
     }
     ctx.fillStyle='#000'; ctx.font=`bold ${15*sf}px Arial`;
     ctx.textAlign='left'; ctx.textBaseline='middle';
@@ -2120,6 +2279,8 @@ function drawAnnotation(ctx,a,sel){
     case 'seal':      drawSeal(ctx,a,sel); break;
     case 'manometer': drawManometer(ctx,a,sel); break;
     case 'callout':   drawCallout(ctx,a,sel); break;
+    case 'computer':  drawComputer(ctx,a,sel); break;
+    case 'device':    drawDevice(ctx,a,sel); break;
     case 'key':       drawKey(ctx,a,sel); break;
     case 'summary':   drawSummary(ctx,a,sel); break;
     case 'compass':   drawCompass(ctx,a,sel); break;
@@ -2280,7 +2441,8 @@ function setTool(t){
   });
   const names={select:'Select',boundary:'Tested Boundary',fan:'Blower Door Fan',
     extRef:'Ext. Envelope Ref',intRef:'Int. Envelope Ref',seal:'Temp Seal',
-    manometer:'Manometer',callout:'Text Callout',key:'Place Key',summary:'Place Summary',compass:'Compass Rose'};
+    manometer:'Manometer',callout:'Text Callout',computer:'Computer',device:'Device',
+    key:'Place Key',summary:'Place Summary',compass:'Compass Rose'};
   statusTool.textContent=names[t]||t;
   statusHint.textContent=TOOL_HINTS[t]||'';
   canvas.className= t==='select'?'cur-select':'cur-crosshair';
@@ -2418,8 +2580,8 @@ function onMouseDown(e){
           }
         }
       }
-      // Resize handle (BR corner) on selected manometer/key/compass/callout?
-      if(sa && (sa.type==='manometer' || sa.type==='key' || sa.type==='compass' || sa.type==='callout' || sa.type==='summary')){
+      // Resize handle (BR corner) on selected manometer/key/compass/callout/computer/device?
+      if(sa && (sa.type==='manometer' || sa.type==='key' || sa.type==='compass' || sa.type==='callout' || sa.type==='summary' || sa.type==='computer' || sa.type==='device')){
         let bx, by;
         if(sa.type==='key'){ bx=sa.x+sa.w; by=sa.y+getKeyHeight(sa); }
         else if(sa.type==='compass'){ bx=sa.cx+sa.r; by=sa.cy+sa.r; }
@@ -2533,6 +2695,24 @@ function onMouseDown(e){
     return;
   }
 
+  // ── COMPUTER ── (no label)
+  if(tool==='computer'){
+    const a = mkComputer(pt.x - COMPUTER_W/2, pt.y - COMPUTER_H/2);
+    saveHistory(); annotations.push(a); selected=a.id;
+    setTool('select'); render();
+    return;
+  }
+
+  // ── DEVICE ── (labelable)
+  if(tool==='device'){
+    const a = mkDevice(pt.x - DEVICE_W/2, pt.y - DEVICE_H/2, '');
+    saveHistory(); annotations.push(a); selected=a.id;
+    setTool('select'); render();
+    const sc=toCanvas(a.x + a.w/2, a.y + a.h/2);
+    openEditor(a.id,'label',sc.x,sc.y,'',null,null,'Label');
+    return;
+  }
+
   // ── KEY ──
   if(tool==='key'){
     const a=mkKey(pt.x-240,pt.y-60);
@@ -2612,6 +2792,20 @@ function onMouseMove(e){
       // Drag distance from center determines radius (and thus overall size).
       const dx = pt.x - a.cx, dy = pt.y - a.cy;
       a.r = Math.max(COMPASS_R_MIN, Math.max(Math.abs(dx), Math.abs(dy)));
+    } else if(a.type === 'computer'){
+      // Aspect-locked resize on COMPUTER_H : COMPUTER_W
+      const ratio = COMPUTER_H / COMPUTER_W;
+      const wByX  = pt.x - a.x;
+      const wByY  = (pt.y - a.y) / ratio;
+      const newW  = Math.max(COMPUTER_W_MIN, Math.max(wByX, wByY));
+      a.w = newW; a.h = newW * ratio;
+    } else if(a.type === 'device'){
+      // Aspect-locked resize on DEVICE_H : DEVICE_W
+      const ratio = DEVICE_H / DEVICE_W;
+      const wByX  = pt.x - a.x;
+      const wByY  = (pt.y - a.y) / ratio;
+      const newW  = Math.max(DEVICE_W_MIN, Math.max(wByX, wByY));
+      a.w = newW; a.h = newW * ratio;
     }
     render(); return;
   }
@@ -2661,6 +2855,8 @@ function onMouseMove(e){
       a.x=orig.x+dx; a.y=orig.y+dy;
     } else if(a.type==='compass'){
       a.cx=orig.cx+dx; a.cy=orig.cy+dy;
+    } else if(a.type==='computer' || a.type==='device'){
+      a.x=orig.x+dx; a.y=orig.y+dy;
     }
     render(); return;
   }
@@ -2768,6 +2964,11 @@ function onDblClick(e){
       const bb=getBBox(hit);
       const sc=toCanvas(bb.x+bb.w/2,bb.y+bb.h/2);
       openEditor(hit.id,'text',sc.x,sc.y,hit.text||'',null,null,'Note');
+    } else if(hit.type==='device'){
+      selected=hit.id;
+      const bb=getBBox(hit);
+      const sc=toCanvas(bb.x+bb.w/2,bb.y+bb.h/2);
+      openEditor(hit.id,'label',sc.x,sc.y,hit.label||'',null,null,'Label');
     } else if(hit.type==='boundary'){
       selected=hit.id;
       const sc=lineLabelCanvasPos(hit);
@@ -2839,7 +3040,8 @@ document.addEventListener('keydown',e=>{
   if(e.key==='PageDown'){e.preventDefault(); goToPage(pageIdx+1);}
   if(e.key==='Escape') cancelDrawing();
   const shortcuts={'1':'select','2':'boundary','3':'fan','4':'extRef',
-                   '5':'intRef','6':'seal','7':'manometer','8':'callout','0':'key',
+                   '5':'intRef','6':'seal','7':'manometer','8':'callout',
+                   '9':'computer','d':'device','D':'device','0':'key',
                    's':'summary','S':'summary','c':'compass','C':'compass'};
   if(shortcuts[e.key] && !e.ctrlKey && !e.metaKey) setTool(shortcuts[e.key]);
 });
@@ -2957,6 +3159,11 @@ async function rotatePDF(){
       const nx = oldH - a.y - a.h, ny = a.x;
       a.x = nx; a.y = ny;
       [a.w, a.h] = [a.h, a.w];
+    } else if(a.type==='computer' || a.type==='device'){
+      // Same rectangle rotation as manometer
+      const nx = oldH - a.y - a.h, ny = a.x;
+      a.x = nx; a.y = ny;
+      [a.w, a.h] = [a.h, a.w];
     } else if(a.type==='callout'){
       const nx = oldH - a.y - a.h, ny = a.x;
       a.x = nx; a.y = ny;
@@ -2976,6 +3183,9 @@ async function rotatePDF(){
 
   pdfBitmap = await createImageBitmap(rotC);
   [pdfW, pdfH] = [pdfH, pdfW];
+  // Sync the rotated bitmap/dims (and annotations, which were mutated in place)
+  // back to pageData so exports and page-switches see the rotated state.
+  persistCurrentPage();
   fitToWindow();
   render();
 }
@@ -3195,9 +3405,15 @@ function installPages(pages, name){
 }
 
 // Persist current page's live state back to pageData, then switch.
+// Includes bitmap/w/h so that mutations like rotatePDF() (which replaces the
+// live bitmap and swaps pdfW/pdfH) are reflected when the page is later
+// re-read by renderPageToCanvas() or goToPage().
 function persistCurrentPage(){
   if(pageIdx<0 || !pageData[pageIdx]) return;
   const p = pageData[pageIdx];
+  p.bitmap      = pdfBitmap;
+  p.w           = pdfW;
+  p.h           = pdfH;
   p.annotations = annotations;
   p.connections = connections;
   p.history     = history;
