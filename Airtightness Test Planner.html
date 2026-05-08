@@ -63,6 +63,19 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:'Segoe UI',Arial,sa
 .topbar-btn:hover{background:#e8ecf7;border-color:#b0b8d4;}
 .topbar-btn.primary{background:#9b27af;color:white;border-color:#7b1fa2;}
 .topbar-btn.primary:hover{background:#7b1fa2;}
+.topbar-btn.help-cta{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 12px 4px 6px;
+  background:#fff7ed;color:#9a3412;border-color:#fdba74;font-weight:700;
+}
+.topbar-btn.help-cta:hover{background:#ffedd5;border-color:#fb923c;color:#7c2d12;}
+.topbar-btn.help-cta .help-q{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:20px;height:20px;border-radius:50%;
+  background:#ea580c;color:#fff;font-size:13px;line-height:1;
+  box-shadow:0 0 0 2px #fff7ed;
+}
+.topbar-btn.help-cta:hover .help-q{background:#c2410c;box-shadow:0 0 0 2px #ffedd5;}
 
 #canvas-wrap{flex:1;overflow:hidden;position:relative;background:#4a5068;}
 #canvas{display:block;}
@@ -309,7 +322,7 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:'Segoe UI',Arial,sa
     </span>
     <button class="topbar-btn primary" id="topbar-export-png">Export PNG</button>
     <button class="topbar-btn primary" id="topbar-export-pdf">Export PDF</button>
-    <button class="topbar-btn" id="btn-help" title="Help / About" style="font-weight:bold;min-width:32px;">?</button>
+    <button class="topbar-btn help-cta" id="btn-help" title="Help &amp; About — instructions, tips, and credits"><span class="help-q" aria-hidden="true">?</span>Help &amp; About</button>
     <span id="zoom-display">—</span>
   </div>
   <div id="canvas-wrap">
@@ -388,14 +401,14 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:'Segoe UI',Arial,sa
           <svg width="22" height="22" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2" fill="#f3e5f5" stroke="#9b27af" stroke-width="2"/><rect x="2" y="4" width="20" height="6" rx="2" fill="#e9d5ff" stroke="none"/><line x1="2" y1="10" x2="22" y2="10" stroke="#9b27af" stroke-width="1.5"/><line x1="12" y1="10" x2="12" y2="20" stroke="#9b27af" stroke-width="1.5"/><text x="6" y="16" font-size="5" fill="#7e22ce" font-family="Arial" font-weight="bold">A</text><text x="15" y="16" font-size="5" fill="#7e22ce" font-family="Arial" font-weight="bold">B</text></svg>
           Manometer
         </td>
-        <td>Places a dual-channel unit with four ports (A-Input, A-Ref, B-Input, B-Ref). Enter its serial number. Connected lines follow the manometer when moved.</td>
+        <td>Places a dual-channel unit with four ports (A-Input, A-Ref, B-Input, B-Ref). Enter its serial number. Connected lines follow the manometer when moved. Drag a corner to resize.</td>
       </tr>
       <tr>
         <td class="tool-cell">
           <svg width="22" height="22" viewBox="0 0 24 24"><rect x="2" y="3" width="16" height="12" rx="3" fill="#fef9c3" stroke="#fbbf24" stroke-width="2"/><line x1="10" y1="15" x2="19" y2="20" stroke="#fbbf24" stroke-width="2"/><circle cx="19" cy="20" r="1.5" fill="#fbbf24"/><line x1="5" y1="7" x2="14" y2="7" stroke="#a16207" stroke-width="1.5" stroke-linecap="round"/><line x1="5" y1="10" x2="11" y2="10" stroke="#a16207" stroke-width="1.5" stroke-linecap="round"/></svg>
           Text Callout
         </td>
-        <td>Adds a yellow note with a leader line. Drag the dot to relocate the leader endpoint.</td>
+        <td>Adds a yellow note with a leader line. Drag the dot to relocate the leader endpoint. Drag a corner to resize.</td>
       </tr>
       <tr>
         <td class="tool-cell">
@@ -1914,7 +1927,7 @@ function drawKey(ctx,a,sel){
       ctx.fillStyle=item.fill; ctx.strokeStyle=item.color; ctx.lineWidth=2*sf;
       ctx.fillRect(sx,iy-11*sf,60*sf,22*sf); ctx.strokeRect(sx,iy-11*sf,60*sf,22*sf);
       ctx.fillStyle=item.color; ctx.font=`bold ${10*sf}px Arial`; ctx.textAlign='center'; ctx.textBaseline='middle';
-      ctx.fillText(item.label==='Manometer'?'DG-1000':'Note',sx+30*sf,iy);
+      ctx.fillText(item.label==='Manometer'?'000467':'Note',sx+30*sf,iy);
     }
     ctx.fillStyle='#000'; ctx.font=`bold ${15*sf}px Arial`;
     ctx.textAlign='left'; ctx.textBaseline='middle';
