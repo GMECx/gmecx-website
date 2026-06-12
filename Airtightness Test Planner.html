@@ -124,8 +124,28 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:'Segoe UI',Arial,sa
   display:flex;align-items:center;padding:0 12px;gap:16px;flex-shrink:0;
 }
 #status-tool{color:#c99dff;min-width:120px;}
-#status-hint{flex:1;}
+#status-hint{flex:1;font-weight:700;font-size:13px;color:#aebbd9;}
+#status-version{color:#c99dff;font-weight:700;font-size:11px;letter-spacing:.5px;padding:1px 7px;border:1px solid #3a4566;border-radius:7px;flex-shrink:0;}
 #status-brand{color:#8a9bc0;font-size:10px;letter-spacing:.3px;font-style:italic;opacity:.85;}
+/* ── BUSY / PINWHEEL OVERLAY (V1.5) ── */
+#busy-overlay{display:none;position:fixed;inset:0;z-index:9999;background:rgba(15,18,28,0.55);align-items:center;justify-content:center;flex-direction:column;gap:18px;}
+#busy-overlay.show{display:flex;}
+#busy-overlay .pinwheel{width:84px;height:84px;animation:atp-spin 0.85s linear infinite;transform-origin:50% 50%;}
+@keyframes atp-spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+#busy-msg{color:#e8edf7;font-size:14px;font-weight:600;letter-spacing:.3px;text-shadow:0 1px 3px rgba(0,0,0,.5);}
+/* ── UNSAVED-CHANGES PROMPT (V1.5) ── */
+#unsaved-overlay{display:none;position:fixed;inset:0;z-index:10000;background:rgba(15,18,28,0.6);align-items:center;justify-content:center;}
+#unsaved-overlay.show{display:flex;}
+#unsaved-box{background:#fff;color:#1a1a2e;max-width:440px;width:90%;border-radius:12px;padding:24px 26px;box-shadow:0 18px 50px rgba(0,0,0,.4);font-family:Arial,Helvetica,sans-serif;}
+#unsaved-box h2{margin:0 0 8px;font-size:18px;color:#1e2433;}
+#unsaved-box p{margin:0 0 20px;font-size:14px;line-height:1.5;color:#333;}
+#unsaved-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;}
+.ua-btn{padding:8px 16px;border-radius:8px;border:1px solid #cbd2e0;background:#f3f5fa;color:#1a1a2e;font-size:13px;font-weight:600;cursor:pointer;}
+.ua-btn:hover{background:#e7ebf4;}
+.ua-primary{background:#166534;border-color:#166534;color:#fff;}
+.ua-primary:hover{background:#13532b;}
+.ua-danger{background:#fff;border-color:#c0392b;color:#c0392b;}
+.ua-danger:hover{background:#fdecea;}
 
 /* ── HELP MODAL ── */
 #help-overlay{
@@ -394,9 +414,41 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:'Segoe UI',Arial,sa
   <div id="status">
     <span id="status-tool">Select</span>
     <span id="status-hint">Open a PDF to begin</span>
+    <span id="status-version" title="App build version">V1.5</span>
     <span id="status-brand">Airtightness Test Planner — Developed by Green Mountain Enclosure Consulting LLC, Bristol, Vermont</span>
   </div>
 </div>
+</div>
+
+<!-- Unsaved-changes prompt (V1.5) -->
+<div id="unsaved-overlay" role="dialog" aria-modal="true" aria-labelledby="unsaved-title">
+  <div id="unsaved-box">
+    <h2 id="unsaved-title">Unsaved changes</h2>
+    <p>You have unsaved changes to this test plan. Save your project before continuing?</p>
+    <div id="unsaved-actions">
+      <button id="unsaved-cancel" class="ua-btn">Cancel</button>
+      <button id="unsaved-discard" class="ua-btn ua-danger">Don't Save</button>
+      <button id="unsaved-save" class="ua-btn ua-primary">Save Project</button>
+    </div>
+  </div>
+</div>
+
+<!-- Busy / pinwheel overlay (V1.5) -->
+<div id="busy-overlay" aria-live="polite" aria-busy="true">
+  <svg class="pinwheel" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="Working">
+    <circle cx="50" cy="50" r="46" fill="none" stroke="#9b27af" stroke-width="4" opacity="0.45"/>
+    <circle cx="50" cy="50" r="46" fill="none" stroke="#ff9800" stroke-width="5" stroke-linecap="round" stroke-dasharray="55 235"/>
+    <g fill="#ff9800">
+      <path d="M50 50 C58 28 72 24 80 30 C70 40 62 46 50 50 Z"/>
+      <path d="M50 50 C72 42 76 28 70 20 C60 30 54 38 50 50 Z" opacity="0.85"/>
+    </g>
+    <g fill="#9b27af">
+      <path d="M50 50 C42 72 28 76 20 70 C30 60 38 54 50 50 Z"/>
+      <path d="M50 50 C28 58 24 72 30 80 C40 70 46 62 50 50 Z" opacity="0.85"/>
+    </g>
+    <circle cx="50" cy="50" r="7" fill="#1e2433" stroke="#fff" stroke-width="2"/>
+  </svg>
+  <div id="busy-msg">Working…</div>
 </div>
 
 <!-- Inline text editor -->
@@ -553,7 +605,7 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:'Segoe UI',Arial,sa
     <p><b>Save Project</b> writes a single self-contained <code>.atp.json</code> file containing the loaded page bitmaps and every annotation in their current state. To pick up where you left off, just open that <code>.atp.json</code> file the same way you would a PDF — drag-and-drop, or click <b>Open PDF</b> and pick the project file. Every icon comes back live and editable, with its labels and connections intact. Undo history is reset on reopen.</p>
 
     <h2>Exporting</h2>
-    <p><b>Export PNG</b> saves the current page as a high-resolution image, plus a separate <i>-component-summary.png</i> tabulating every labeled component (if any labels have been added). <b>Export PDF</b> writes <i>only the marked-up pages</i> from the loaded PDF into a single export (blank passthrough pages are skipped) and automatically appends a Component Summary page at the end. Ready to share with the client, GC, or field crew.</p>
+    <p><b>Export PNG</b> saves every marked-up page as its own high-resolution image (blank passthrough pages are skipped), plus a separate <i>-component-summary.png</i> tabulating every labeled component (if any labels have been added). <b>Export PDF</b> writes <i>only the marked-up pages</i> from the loaded PDF into a single export (blank passthrough pages are skipped) and automatically appends a Component Summary page at the end. Ready to share with the client, GC, or field crew.</p>
     <p><b>Export Config</b> writes a slim, manufacturer-agnostic JSON file (<code>.atp-config.json</code>) describing the test setup — manometers and their port assignments, fans, reference lines, and any test boundaries / area measurements. It's designed so the test-software vendors (TECLog, FanTestic, etc.) can each write their own importer against a single stable, versioned schema. No bitmaps, no UI ornaments, just the plan. The schema is versioned (<code>version: 1</code> at this build) and breaking changes will bump the version number.</p>
 
     <h2>About</h2>
@@ -1250,6 +1302,7 @@ function restore(s) {
 }
 
 function saveHistory() {
+  dirty = true;
   history.push(snapshot());
   if(history.length>80) history.shift();
   future=[];
@@ -1259,12 +1312,14 @@ function undo() {
   future.push(snapshot());
   restore(history.pop());
   if(!annotations.find(a=>a.id===selected)) selected=null;
+  dirty = true;
   render();
 }
 function redo() {
   if(!future.length) return;
   history.push(snapshot());
   restore(future.pop());
+  dirty = true;
   render();
 }
 
@@ -1581,6 +1636,19 @@ const PORT_LABELS = {
 // Walk the current page's annotations + connections and build a
 // normalized object describing every labeled component.
 function buildSummary(anns, conns){
+  // V1.5 — with no explicit dataset, aggregate components across ALL pages so
+  // a placed Component Summary is project-wide (matching the exported summary),
+  // not just the current page. The current page's live edits live in the
+  // `annotations`/`connections` globals, which ARE pageData[pageIdx].annotations
+  // (same reference), so iterating pageData already includes them.
+  if(anns == null && conns == null && typeof pageData !== 'undefined' && pageData.length){
+    const aAll = [], cAll = [];
+    for(const p of pageData){
+      for(const a of (p.annotations||[])) aAll.push(a);
+      for(const c of (p.connections||[])) cAll.push(c);
+    }
+    anns = aAll; conns = cAll;
+  }
   anns  = anns  || annotations;
   conns = conns || connections;
   const lineTypes = new Set(['fan','extRef','intRef']);
@@ -1697,14 +1765,25 @@ function drawSummaryTable(ctx, x, y, w, sf){
   const innerX = x + 10*sf;
   const innerW = w - 20*sf;
 
-  function sectionHeader(title){
-    ctx.fillStyle='#ede7f6';
+  // V1.5 — per-section colour coding matched to the on-drawing item colours.
+  const _hx = (h)=>{ h=h.replace('#',''); return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]; };
+  const _tint = (hex,a)=>{ const c=_hx(hex); return 'rgba('+c[0]+','+c[1]+','+c[2]+','+a+')'; };
+  const _shade = (hex,f)=>{ const c=_hx(hex); const m=(v)=>Math.round(v*(1-f)); return 'rgb('+m(c[0])+','+m(c[1])+','+m(c[2])+')'; };
+  let secColor = '#9b27af';   // current section accent (default = manometer purple)
+  let secText  = '#4a148c';   // readable text shade of secColor
+  function sectionHeader(title, color){
+    secColor = color || '#9b27af';
+    secText  = _shade(secColor, 0.45);
+    ctx.fillStyle=_tint(secColor, 0.14);
     ctx.fillRect(innerX, cy, innerW, SUM_SECT_HDR*sf);
-    ctx.strokeStyle='#9b27af'; ctx.lineWidth=1.2*sf;
+    ctx.strokeStyle=secColor; ctx.lineWidth=1.4*sf;
     ctx.strokeRect(innerX, cy, innerW, SUM_SECT_HDR*sf);
-    ctx.fillStyle='#4a148c'; ctx.font=`bold ${12*sf}px Arial`;
+    // Accent swatch at the header's left edge.
+    ctx.fillStyle=secColor;
+    ctx.fillRect(innerX, cy, 5*sf, SUM_SECT_HDR*sf);
+    ctx.fillStyle=secText; ctx.font=`bold ${12*sf}px Arial`;
     ctx.textAlign='left'; ctx.textBaseline='middle';
-    ctx.fillText(title, innerX + 10*sf, cy + SUM_SECT_HDR*sf/2);
+    ctx.fillText(title, innerX + 12*sf, cy + SUM_SECT_HDR*sf/2);
     cy += SUM_SECT_HDR*sf;
   }
   function colHeader(cols){
@@ -1741,6 +1820,7 @@ function drawSummaryTable(ctx, x, y, w, sf){
         ? `bold ${11*sf}px Arial`
         : (opts.italic ? `italic ${11*sf}px Arial` : `${11*sf}px Arial`);
       if(opts.dim && val==='Ambient') ctx.fillStyle='#888';
+      else if(i===0) ctx.fillStyle=secText;   // V1.5 — label in section colour
       else ctx.fillStyle='#1a1a2e';
       // Clip text to column
       const maxW = cw - 12*sf;
@@ -1757,7 +1837,7 @@ function drawSummaryTable(ctx, x, y, w, sf){
 
   // ── Manometers ──
   if(s.manos.length){
-    sectionHeader('Manometers & Channel Assignments');
+    sectionHeader('Manometers & Channel Assignments', '#9b27af');
     const cols = [
       {label:'Serial',          widthFrac:0.22},
       {label:'Channel',         widthFrac:0.28},
@@ -1774,9 +1854,9 @@ function drawSummaryTable(ctx, x, y, w, sf){
     cy += SUM_GAP*sf;
   }
 
-  const lineSection = (title, rows) => {
+  const lineSection = (title, rows, color) => {
     if(!rows.length) return;
-    sectionHeader(title);
+    sectionHeader(title, color);
     // V1.4 — add a Length column when any row carries a measurement string.
     const anyLen = rows.some(r => r.length);
     const cols = anyLen ? [
@@ -1796,13 +1876,13 @@ function drawSummaryTable(ctx, x, y, w, sf){
     });
     cy += SUM_GAP*sf;
   };
-  lineSection('Fans',                       s.fans);
-  lineSection('Exterior Envelope Reference Lines', s.extRefs);
-  lineSection('Interior Envelope Reference Lines', s.intRefs);
+  lineSection('Fans', s.fans, '#e53935');
+  lineSection('Exterior Envelope Reference Lines', s.extRefs, '#2e7d32');
+  lineSection('Interior Envelope Reference Lines', s.intRefs, '#1565c0');
 
   // Network Communications — uses start/end labels rather than label/location.
   if(s.ethernets.length){
-    sectionHeader('Network Communications');
+    sectionHeader('Network Communications', '#f9a825');
     // V1.4 — add a Length column when any row carries a measurement string.
     const anyLen = s.ethernets.some(r => r.length);
     const cols = anyLen ? [
@@ -1829,7 +1909,7 @@ function drawSummaryTable(ctx, x, y, w, sf){
 
   // V1.4 — Area Measurements section. Always shown when any exist.
   if(s.areas && s.areas.length){
-    sectionHeader('Area Measurements');
+    sectionHeader('Area Measurements', '#00897b');
     const anyMeasure = s.areas.some(r => r.area || r.perimeter);
     const cols = anyMeasure ? [
       {label:'Label',     widthFrac:0.40},
@@ -4189,8 +4269,14 @@ function renderSummaryPage(opts){
     h += lineSect(s.extRefs);
     h += lineSect(s.intRefs);
     h += lineSect(s.ethernets);
-    if(s.boundaries.length > 1){
-      h += SUM_SECT_HDR*sf + SUM_COL_HDR*sf + s.boundaries.length*SUM_ROW*sf + SUM_GAP*sf;
+    // V1.5 bugfix - Test Boundaries were removed from the Component Summary, so
+    // buildSummary() no longer returns a boundaries array. The old reference threw
+    // 'Cannot read properties of undefined (reading length)' and aborted EVERY
+    // export (the original 'dead' PDF button). Account for the Area Measurements
+    // section instead - it was also missing here, which would have clipped the
+    // Areas rows off the bottom of the generated summary page.
+    if(s.areas && s.areas.length){
+      h += SUM_SECT_HDR*sf + SUM_COL_HDR*sf + s.areas.length*SUM_ROW*sf + SUM_GAP*sf;
     }
     return h;
   })();
@@ -4262,26 +4348,66 @@ function baseName(){
     .replace(/\.pdf$/i,'').replace(/[^a-zA-Z0-9_\- ]/g,'_') || 'test-plan';
 }
 
+// ── BUSY / PINWHEEL OVERLAY (V1.5) ──────────────────
+// Spinning blower-door pinwheel shown whenever the app is doing heavy work
+// (loading a file, exporting) and would otherwise look frozen.
+let _busyCount = 0;
+function showBusy(msg){
+  _busyCount++;
+  const o=document.getElementById('busy-overlay');
+  const m=document.getElementById('busy-msg');
+  if(m && msg) m.textContent = msg;
+  if(o) o.classList.add('show');
+}
+function hideBusy(){
+  _busyCount = Math.max(0, _busyCount-1);
+  if(_busyCount===0){ const o=document.getElementById('busy-overlay'); if(o) o.classList.remove('show'); }
+}
+// Yield twice so the overlay actually paints before heavy synchronous work
+// blocks the main thread.
+function _nextPaint(){ return new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))); }
+async function runBusy(msg, fn){
+  showBusy(msg);
+  try { await _nextPaint(); return await fn(); }
+  finally { hideBusy(); }
+}
+
 function exportPNG(){
   if(!pageData.length){alert('Open a PDF or image first.');return;}
-  // Export the current page only as PNG.
-  const offC = renderPageToCanvas(pageIdx);
-  if(!offC) return;
-  const link=document.createElement('a');
-  const suffix = pageData.length>1 ? `-p${pageIdx+1}` : '';
-  link.download = baseName() + suffix + '-markup.png';
-  link.href = offC.toDataURL('image/png');
-  link.click();
-  // Also save a separate component-summary PNG if there's labeled content.
-  // Kept as a second file so the drawing PNG stays clean at its native size.
-  const summaryOff = renderSummaryPage();
-  if(summaryOff){
-    const sLink = document.createElement('a');
-    sLink.download = baseName() + '-component-summary.png';
-    sLink.href = summaryOff.toDataURL('image/png');
-    // Slight delay so browsers don't collapse the two downloads
-    setTimeout(()=>sLink.click(), 80);
+  persistCurrentPage();
+  // V1.5 — export EVERY marked-up page (annotations present), not just the
+  // active page. Blank passthrough pages are skipped.
+  const markedIndices = [];
+  for(let i=0;i<pageData.length;i++){
+    if((pageData[i].annotations||[]).length > 0) markedIndices.push(i);
   }
+  if(markedIndices.length === 0){
+    alert('No marked-up pages to export. Add at least one annotation before exporting as PNG.');
+    return;
+  }
+  runBusy('Exporting PNG\u2026', async () => {
+    let delay = 0;
+    const saveCanvas = (off, name) => {
+      const link = document.createElement('a');
+      link.download = name;
+      link.href = off.toDataURL('image/png');
+      // Stagger clicks so browsers don't collapse multiple downloads.
+      setTimeout(()=>link.click(), delay);
+      delay += 140;
+    };
+    const multi = markedIndices.length > 1;
+    for(const i of markedIndices){
+      const off = renderPageToCanvas(i);
+      if(!off) continue;
+      const suffix = multi ? ('-p'+(i+1)) : '';
+      saveCanvas(off, baseName() + suffix + '-markup.png');
+    }
+    // Separate component-summary PNG when there's labeled content.
+    const summaryOff = renderSummaryPage();
+    if(summaryOff) saveCanvas(summaryOff, baseName() + '-component-summary.png');
+    // Let the staggered downloads fire before the spinner clears.
+    await new Promise(r=>setTimeout(r, delay + 140));
+  });
 }
 
 async function exportPDF(){
@@ -4290,11 +4416,8 @@ async function exportPDF(){
     alert('PDF export library not loaded. If you are running the offline build, re-run build-offline.py with the latest script so jsPDF gets included.');
     return;
   }
-  // Sync the active page first so its in-memory edits show up when we
-  // inspect pageData[i].annotations to decide which pages to include.
   persistCurrentPage();
-  // Only export pages that actually have markups — skip blank passthrough
-  // pages so the deliverable stays focused on the test plan.
+  // Only export pages that actually have markups.
   const markedIndices = [];
   for(let i=0; i<pageData.length; i++){
     if((pageData[i].annotations||[]).length > 0) markedIndices.push(i);
@@ -4303,40 +4426,51 @@ async function exportPDF(){
     alert('No marked-up pages to export. Add at least one annotation before exporting as PDF.');
     return;
   }
-  const {jsPDF} = window.jspdf;
-  let doc = null;
-  const addCanvasPage = (off, fmt) => {
-    const wPts = off.width  * 72/150;
-    const hPts = off.height * 72/150;
-    const orientation = wPts > hPts ? 'l' : 'p';
-    if(!doc){
-      doc = new jsPDF({orientation, unit:'pt', format:[wPts,hPts], compress:true});
-      try {
-        doc.setProperties({
-          title:    baseName() + ' — Airtightness Test Plan',
-          subject:  'Whole-Building Airtightness Test Plan',
-          author:   'Green Mountain Enclosure Consulting LLC',
-          creator:  'Airtightness Test Planner (Green Mountain Enclosure Consulting LLC, Bristol, VT)',
-          keywords: 'airtightness, blower door, building enclosure, test plan, GMEC'
-        });
-      } catch(e) { /* non-fatal */ }
-    } else {
-      doc.addPage([wPts,hPts], orientation);
-    }
-    const mime = fmt==='png' ? 'image/png' : 'image/jpeg';
-    const quality = fmt==='png' ? undefined : 0.85;
-    const dataUrl = off.toDataURL(mime, quality);
-    doc.addImage(dataUrl, fmt==='png' ? 'PNG' : 'JPEG', 0, 0, wPts, hPts, undefined, 'FAST');
-  };
-  for(const i of markedIndices){
-    const off = renderPageToCanvas(i);
-    if(!off) continue;
-    addCanvasPage(off, 'jpeg');
+  // V1.5 — run inside the busy spinner AND a try/catch. Previously this was a
+  // bare async function: any throw became a swallowed unhandled rejection, so a
+  // failure looked like a dead button. Now the work is visible and any error is
+  // surfaced instead of failing silently.
+  try {
+    await runBusy('Exporting PDF\u2026', async () => {
+      const {jsPDF} = window.jspdf;
+      let doc = null;
+      const addCanvasPage = (off, fmt) => {
+        const wPts = off.width  * 72/150;
+        const hPts = off.height * 72/150;
+        const orientation = wPts > hPts ? 'l' : 'p';
+        if(!doc){
+          doc = new jsPDF({orientation, unit:'pt', format:[wPts,hPts], compress:true});
+          try {
+            doc.setProperties({
+              title:    baseName() + ' — Airtightness Test Plan',
+              subject:  'Whole-Building Airtightness Test Plan',
+              author:   'Green Mountain Enclosure Consulting LLC',
+              creator:  'Airtightness Test Planner (Green Mountain Enclosure Consulting LLC, Bristol, VT)',
+              keywords: 'airtightness, blower door, building enclosure, test plan, GMEC'
+            });
+          } catch(e) { /* non-fatal */ }
+        } else {
+          doc.addPage([wPts,hPts], orientation);
+        }
+        const mime = fmt==='png' ? 'image/png' : 'image/jpeg';
+        const quality = fmt==='png' ? undefined : 0.85;
+        const dataUrl = off.toDataURL(mime, quality);
+        doc.addImage(dataUrl, fmt==='png' ? 'PNG' : 'JPEG', 0, 0, wPts, hPts, undefined, 'FAST');
+      };
+      for(const i of markedIndices){
+        const off = renderPageToCanvas(i);
+        if(!off) continue;
+        addCanvasPage(off, 'jpeg');
+      }
+      // Auto-append a Component Summary page at the end if there's labeled content.
+      const summaryOff = renderSummaryPage();
+      if(summaryOff) addCanvasPage(summaryOff, 'png');
+      if(doc) doc.save(baseName() + '-markup.pdf');
+    });
+  } catch(err){
+    console.error('PDF export failed:', err);
+    alert('PDF export failed:\n' + (err && err.message ? err.message : err));
   }
-  // Auto-append a Component Summary page at the end if there's any labeled content.
-  const summaryOff = renderSummaryPage();
-  if(summaryOff) addCanvasPage(summaryOff, 'png');  // PNG keeps table crisp
-  if(doc) doc.save(baseName() + '-markup.pdf');
 }
 
 // ─────────────────────────────────────────
@@ -4386,7 +4520,7 @@ async function loadImage(file){
 // breaking schema changes. The 2026-05-15 build that TEC successfully imported
 // from was V1.2; this build (V1.3) adds the Export Config button + Area
 // Measurement tool.
-const ATP_APP_VERSION     = 'V1.4';
+const ATP_APP_VERSION     = 'V1.5';
 const ATP_PROJECT_FORMAT  = 'atp-project';
 const ATP_PROJECT_VERSION = 1;
 const ATP_BITMAP_QUALITY  = 0.92;
@@ -4420,15 +4554,62 @@ async function dataURLToBitmap(url){
   return await createImageBitmap(img);
 }
 
+// ── PROJECT SAVE STATE / UNSAVED-CHANGES TRACKING (V1.5) ──────────────
+let dirty = false;            // true when there are edits since the last save/load
+let projectFileHandle = null; // FileSystemFileHandle once saved this session (Chrome)
+let projectSaved = false;     // has this project been written to a file this session?
+function resetProjectSaveState(){
+  dirty = false; projectFileHandle = null; projectSaved = false;
+  updateSaveButtonLabel();
+}
+function updateSaveButtonLabel(){
+  const b = document.getElementById('topbar-save-project');
+  if(!b) return;
+  if(projectSaved){
+    b.textContent = 'Save Progress';
+    b.title = 'Update the existing project file with your latest changes';
+  } else {
+    b.textContent = 'Save Project';
+    b.title = 'Save the current project (with markups) to a .atp.json file you can re-open later';
+  }
+}
+// Modal guard used before discarding unsaved work (new Open / drag-drop).
+// Resolves 'proceed' (caller may continue) or 'cancel' (abort the action).
+function confirmDiscardOrSave(){
+  return new Promise(resolve=>{
+    const ov=document.getElementById('unsaved-overlay');
+    const saveB=document.getElementById('unsaved-save');
+    const discB=document.getElementById('unsaved-discard');
+    const cancB=document.getElementById('unsaved-cancel');
+    saveB.textContent = projectSaved ? 'Save Progress' : 'Save Project';
+    const done=(result)=>{ ov.classList.remove('show'); saveB.onclick=discB.onclick=cancB.onclick=null; resolve(result); };
+    saveB.onclick=async ()=>{
+      ov.classList.remove('show');          // let the save spinner show cleanly
+      const ok=await saveProject();
+      if(ok){ done('proceed'); } else { ov.classList.add('show'); } // picker cancelled -> back to prompt
+    };
+    discB.onclick=()=>done('proceed');
+    cancB.onclick=()=>done('cancel');
+    ov.classList.add('show');
+  });
+}
+// Open-a-new-file entry point for the toolbar buttons; guards unsaved work.
+async function requestOpen(){
+  if(dirty){ const r = await confirmDiscardOrSave(); if(r !== 'proceed') return; }
+  fileInput.click();
+}
+
+// V1.5 — async. Returns true if the project was written, false if the user
+// cancelled or the write failed. Prefers the File System Access API so that
+// 'Save Progress' overwrites the SAME file (no more project(1).atp.json); falls
+// back to a plain download where that API isn't available.
 async function saveProject(){
   if(!pageData.length){
     alert('Open a PDF or image first, then add markups, then save.');
-    return;
+    return false;
   }
-  // Sync the live page back into pageData before serializing.
   persistCurrentPage();
   const projLabel = (projectName.textContent||'').trim() || 'Untitled Project';
-  // Build payload — convert each bitmap to a JPEG dataURL.
   const payload = {
     format:  ATP_PROJECT_FORMAT,
     version: ATP_PROJECT_VERSION,
@@ -4444,13 +4625,39 @@ async function saveProject(){
     })),
   };
   const json = JSON.stringify(payload);
-  const blob = new Blob([json], {type: 'application/json'});
+  const suggested = baseName() + '.atp.json';
+  // Preferred path: File System Access API (Chrome on file:// is a secure context).
+  if(typeof window.showSaveFilePicker === 'function'){
+    try {
+      if(!projectFileHandle){
+        projectFileHandle = await window.showSaveFilePicker({
+          suggestedName: suggested,
+          types: [{description:'Airtightness Test Planner project', accept:{'application/json':['.json']}}],
+        });
+      }
+      await runBusy('Saving project\u2026', async () => {
+        const w = await projectFileHandle.createWritable();
+        await w.write(json);
+        await w.close();
+      });
+      projectSaved = true; dirty = false; updateSaveButtonLabel();
+      return true;
+    } catch(err){
+      if(err && err.name === 'AbortError') return false; // user dismissed the picker
+      console.error('Save failed:', err);
+      alert('Could not save the project file:\n' + (err && err.message ? err.message : err));
+      return false;
+    }
+  }
+  // Fallback: blob download. The browser controls the destination, so a true
+  // in-place overwrite isn't possible here (re-saving may add ' (1)').
+  const blob = new Blob([json], {type:'application/json'});
   const url  = URL.createObjectURL(blob);
   const a    = document.createElement('a');
-  a.href     = url;
-  a.download = baseName() + '.atp.json';
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 100);
+  a.href = url; a.download = suggested; a.click();
+  setTimeout(()=>URL.revokeObjectURL(url), 100);
+  projectSaved = true; dirty = false; updateSaveButtonLabel();
+  return true;
 }
 
 // ─── Manufacturer-agnostic Config Export (V1.3) ────────────────────────────
@@ -4686,6 +4893,7 @@ function installPages(pages, name){
   selected=null; cancelDrawing();
   goToPage(0);
   updatePageNav();
+  resetProjectSaveState();
 }
 
 // Persist current page's live state back to pageData, then switch.
@@ -4737,8 +4945,8 @@ function updatePageNav(){
 // ─────────────────────────────────────────
 //  WIRE UP BUTTONS
 // ─────────────────────────────────────────
-document.getElementById('btn-open').addEventListener('click',()=>fileInput.click());
-document.getElementById('topbar-open').addEventListener('click',()=>fileInput.click());
+document.getElementById('btn-open').addEventListener('click',requestOpen);
+document.getElementById('topbar-open').addEventListener('click',requestOpen);
 document.getElementById('btn-rotate').addEventListener('click',rotatePDF);
 document.getElementById('btn-export').addEventListener('click',exportPNG);
 document.getElementById('topbar-export-png').addEventListener('click',exportPNG);
@@ -4748,6 +4956,7 @@ document.getElementById('topbar-export-config').addEventListener('click',exportC
 // Render the build version into the Help & About modal from the constant so
 // future bumps need only touch ATP_APP_VERSION.
 { const v = document.getElementById('help-version'); if(v) v.textContent = ATP_APP_VERSION; }
+{ const sv = document.getElementById('status-version'); if(sv) sv.textContent = ATP_APP_VERSION; }
 document.getElementById('btn-prev-page').addEventListener('click',()=>goToPage(pageIdx-1));
 document.getElementById('btn-next-page').addEventListener('click',()=>goToPage(pageIdx+1));
 document.getElementById('btn-help').addEventListener('click',openHelp);
@@ -4761,9 +4970,10 @@ document.querySelectorAll('.tb-btn[data-tool]').forEach(btn=>{
 });
 fileInput.addEventListener('change',e=>{
   const f=e.target.files[0]; if(!f) return;
-  if(/\.atp\.json$/i.test(f.name)) loadProject(f);
-  else if(f.type==='application/pdf'||f.name.endsWith('.pdf')) loadPDF(f);
-  else loadImage(f);
+  const _ld = (/\.atp\.json$/i.test(f.name)) ? (()=>loadProject(f))
+            : (f.type==='application/pdf'||f.name.endsWith('.pdf')) ? (()=>loadPDF(f))
+            : (()=>loadImage(f));
+  runBusy('Loading ' + f.name + ' \u2026', _ld);
   fileInput.value='';
 });
 
@@ -4783,13 +4993,19 @@ new ResizeObserver(()=>{
 }).observe(canvasWrap);
 
 canvasWrap.addEventListener('dragover',e=>{e.preventDefault();e.dataTransfer.dropEffect='copy';});
-canvasWrap.addEventListener('drop',e=>{
+canvasWrap.addEventListener('drop',async e=>{
   e.preventDefault();
   const f=e.dataTransfer.files[0]; if(!f) return;
-  if(/\.atp\.json$/i.test(f.name)) loadProject(f);
-  else if(f.type==='application/pdf'||f.name.endsWith('.pdf')) loadPDF(f);
-  else loadImage(f);
+  if(dirty){ const r=await confirmDiscardOrSave(); if(r !== 'proceed') return; }
+  const _ld = (/\.atp\.json$/i.test(f.name)) ? (()=>loadProject(f))
+            : (f.type==='application/pdf'||f.name.endsWith('.pdf')) ? (()=>loadPDF(f))
+            : (()=>loadImage(f));
+  runBusy('Loading ' + f.name + ' \u2026', _ld);
 });
+
+window.addEventListener('beforeunload', e=>{ if(dirty){ e.preventDefault(); e.returnValue=''; } });
+window.addEventListener('error', ()=>{ _busyCount=0; const o=document.getElementById('busy-overlay'); if(o) o.classList.remove('show'); });
+window.addEventListener('unhandledrejection', ()=>{ _busyCount=0; const o=document.getElementById('busy-overlay'); if(o) o.classList.remove('show'); });
 
 // ── INIT ──
 dpr = window.devicePixelRatio || 1;
