@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAVE Number Calculator · Green Mountain Enclosure Consulting</title>
+<style>
+  :root{
+    --ink:#1f2a24; --muted:#5b6660; --line:#d9ded8; --bg:#f6f7f4; --card:#ffffff;
+    --brand:#1b5e20; --brand-2:#e8f0e5; --barn:#8b2020; --accent:#b5542d;
+    --b1:#2e7d4f; --b2:#7aa63a; --b3:#d9a52b; --b4:#d9702b; --b5:#b8372b;
+    --radius:10px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);
+    font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;}
+  a{color:var(--brand)}
+  .wrap{max-width:1120px;margin:0 auto;padding:28px 20px 48px}
+  .brandbar{display:flex;align-items:center;gap:22px;background:#fff;border:1px solid var(--line);
+    border-radius:var(--radius);padding:14px 22px;border-top:5px solid var(--brand)}
+  .brandlink{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
+  .brandbar .logo{height:72px;width:72px;flex:none}
+  .wordmark{font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-weight:600;font-size:21px;line-height:1.1;color:#1b5e20}
+  .titleblock{border-left:1px solid var(--line);padding-left:22px}
+  header h1{margin:0;font-size:30px;letter-spacing:-.01em;color:var(--ink)}
+  .acronym{margin:2px 0 0;font-size:19px;color:var(--muted);letter-spacing:.01em}
+  .acr{color:var(--barn);font-weight:800;font-size:1.3em;line-height:1}
+  @media (max-width:640px){.brandbar{flex-direction:column;align-items:flex-start;gap:10px}
+    .titleblock{border-left:0;padding-left:0}.brandbar .logo{height:56px;width:56px}.wordmark{font-size:18px}
+    header h1{font-size:24px;line-height:1.2}.acronym{font-size:15px;white-space:nowrap}}
+  @media (max-width:370px){.acronym{white-space:normal}}
+  .lede{max-width:760px;margin:16px 0 8px}
+  .units-tag{display:inline-block;background:var(--brand-2);color:var(--brand);border-radius:99px;
+    padding:2px 10px;font-weight:600;font-size:13px}
+  details.explain{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:0 16px;margin:14px 0}
+  details.explain summary{cursor:pointer;padding:12px 0;font-weight:600;color:var(--brand)}
+  details.explain[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
+  details.explain p, details.explain ul{margin:0 0 12px}
+
+  .grid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:22px;margin-top:20px;align-items:start}
+  @media (max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+
+  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 14px;margin-bottom:16px}
+  .step h2{margin:0 0 2px;font-size:17px;display:flex;align-items:center;gap:10px}
+  .num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;
+    background:var(--brand);color:#fff;font-size:14px;flex:none}
+  .step .why{color:var(--muted);margin:2px 0 14px 36px;font-size:14px}
+  label{display:block;font-weight:600;font-size:13px;margin-bottom:4px}
+  .hint{color:var(--muted);font-size:12.5px;margin-top:4px}
+  input[type=text],select{width:100%;padding:9px 10px;border:2px solid #f0c63a;border-radius:7px;
+    font:inherit;font-weight:600;background:#fffdf0;color:var(--ink);
+    box-shadow:0 0 0 3px rgba(245,200,50,.28),0 0 10px rgba(245,200,50,.35);transition:box-shadow .15s,border-color .15s}
+  input[type=text]:focus,select:focus{outline:none;border-color:#e0a800;background:#fffbe0;
+    box-shadow:0 0 0 4px rgba(245,190,20,.45),0 0 16px rgba(245,190,20,.6)}
+  input[type=text]::placeholder{font-weight:400;color:#a8a28a}
+  input.bad{border-color:var(--accent);background:#fff6f2;box-shadow:0 0 0 3px rgba(181,84,45,.25)}
+  .lead-in{font-size:13px;color:var(--muted);margin:0 0 12px 36px}
+  .row{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .row3{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+  @media (max-width:560px){.row,.row3{grid-template-columns:1fr}}
+  .field{margin-bottom:10px}
+  .withunit{position:relative}
+  .withunit input{padding-right:64px}
+  .withunit .u{position:absolute;right:10px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:13px;pointer-events:none}
+
+  .fuel{display:grid;grid-template-columns:1.4fr 1fr .8fr 30px;gap:8px;align-items:end;
+    padding:10px;border:1px dashed var(--line);border-radius:8px;margin-bottom:8px}
+  .fuel .custom{grid-column:1 / -1;display:none}
+  .fuel.is-custom .custom{display:block}
+  @media (max-width:560px){.fuel{grid-template-columns:1fr 1fr}.fuel .rm{grid-column:2;justify-self:end}}
+  .rm{border:0;background:none;color:var(--muted);font-size:20px;cursor:pointer;line-height:1;padding:6px}
+  .rm:hover{color:var(--accent)}
+  .btn{border:1px solid var(--brand);background:#fff;color:var(--brand);border-radius:7px;padding:7px 12px;
+    font:inherit;font-weight:600;cursor:pointer}
+  .btn:hover{background:var(--brand-2)}
+  .btn.solid{background:var(--brand);color:#fff}
+  .btn.solid:hover{background:#144a18}
+  .btn.ghost{border-color:var(--line);color:var(--muted)}
+  .total{margin-top:6px;font-size:14px}
+  .total b{font-variant-numeric:tabular-nums}
+
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:10px}
+  .seg button{border:0;background:#fff;padding:7px 12px;font:inherit;font-size:13px;cursor:pointer;color:var(--muted);white-space:nowrap}
+  .seg button.on{background:var(--brand);color:#fff}
+  .derived{background:var(--bg);border-radius:7px;padding:8px 10px;font-size:13.5px;color:var(--muted)}
+  .derived b{color:var(--ink)}
+
+  input[type=range]{width:100%;accent-color:var(--brand)}
+
+  /* Results */
+  .results{position:sticky;top:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .res-label{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+  .big{font-size:54px;font-weight:750;line-height:1.05;font-variant-numeric:tabular-nums;margin:6px 0 2px}
+  .big small{font-size:14px;font-weight:500;color:var(--muted);margin-left:6px}
+  .band-pill{display:inline-block;padding:3px 12px;border-radius:99px;color:#fff;font-weight:700;font-size:14px}
+  .placeholder{color:var(--muted);font-size:14px;margin:10px 0}
+  .scale{margin:18px 0 6px;position:relative}
+  .bar{display:flex;height:16px;border-radius:8px;overflow:hidden}
+  .bar div{height:100%}
+  .ticks{position:relative;height:16px;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .ticks span{position:absolute;transform:translateX(-50%);top:2px}
+  .marker{position:absolute;top:-9px;width:0;height:0;transform:translateX(-50%);
+    border-left:8px solid transparent;border-right:8px solid transparent;border-top:10px solid var(--ink);transition:left .25s}
+  .marker::after{content:"";position:absolute;left:-1px;top:-1px;width:2px;height:24px;background:var(--ink)}
+  .bandnames{display:flex;font-size:10.5px;color:var(--muted);margin-top:2px}
+  .bandnames div{text-align:center;line-height:1.2}
+  .metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .metric{background:var(--bg);border-radius:8px;padding:9px 10px}
+  .metric .k{font-size:11.5px;color:var(--muted);font-weight:600}
+  .metric .v{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+  .metric .v small{font-size:11.5px;color:var(--muted);font-weight:500}
+  .meaning{margin-top:14px;font-size:14.5px}
+  .meaning p{margin:0 0 10px}
+  .callout{border-left:4px solid var(--brand);background:var(--brand-2);padding:10px 12px;border-radius:0 8px 8px 0;font-size:14px;margin-top:10px}
+  .warn{border-left-color:var(--accent);background:#fbefe9}
+  .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+
+  section.more{margin-top:28px}
+  section.more h2{font-size:20px;margin:0 0 10px}
+  table{border-collapse:collapse;width:100%;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font-size:14px}
+  th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{background:var(--brand-2);font-size:13px}
+  td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .swatch{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
+  tr.you td{background:#fffbe8;font-weight:600}
+  .formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#fff;border:1px solid var(--line);
+    border-radius:8px;padding:12px 14px;font-size:13.5px;overflow-x:auto;white-space:pre;line-height:1.7}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  @media (max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+  footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+
+  @media (max-width:400px){.seg{display:flex}.seg button{white-space:normal;flex:1;min-width:0;padding:7px 8px}}
+  @media (max-width:400px){th,td{padding:7px 6px}table{font-size:12.5px}}
+
+  @media print{
+    body{background:#fff;font-size:12px}
+    .wrap{padding:0}
+    .actions,.btn,.rm,.seg,details.explain:not([open]),.noprint{display:none!important}
+    .grid{grid-template-columns:1fr 1fr}
+    .results{position:static}
+    .step,.card{break-inside:avoid;border-color:#bbb}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="brandbar">
+    <a class="brandlink" href="https://gmecx.com" title="Green Mountain Enclosure Consulting">
+      <svg class="logo" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Green Mountain Enclosure Consulting">
+        <rect width="240" height="240" rx="28" fill="#1b5e20"/>
+        <path d="M 0 178 L 40 148 L 88 165 L 138 128 L 180 150 L 240 122 L 240 240 L 0 240 Z" fill="#0d3d15"/>
+        <g fill="none" stroke="#ffffff" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M 50 132 L 120 60 L 190 132"/>
+          <path d="M 64 128 L 64 202 L 176 202 L 176 128"/>
+        </g>
+        <rect x="104" y="150" width="32" height="52" rx="2" fill="#8b2020"/>
+      </svg>
+      <span class="wordmark">Green Mountain<br>Enclosure Consulting</span>
+    </a>
+    <div class="titleblock">
+      <h1>CAVE Number Calculator</h1>
+      <p class="acronym"><span class="acr">C</span>limate-<span class="acr">A</span>djusted <span class="acr">V</span>olumetric <span class="acr">E</span>UI</p>
+    </div>
+  </div>
+  <p class="lede">
+    EUI divides energy by <em>floor area</em>, so it can't tell a 9-ft office from a 22-ft sanctuary.
+    The <strong>CAVE number</strong> divides heating energy by <strong>volume</strong> and <strong>heating degree-days</strong>,
+    normalized to <strong>65&nbsp;°F</strong> indoors. <span class="units-tag">Btu / ft³·HDD · lower is better</span>
+  </p>
+  <p class="hint noprint">Fill in the yellow fields. Explanations and guidance are <a href="#help">below the calculator</a>.</p>
+</header>
+
+<div class="grid">
+<!-- ============ INPUTS ============ -->
+<div>
+
+  <div class="step">
+    <h2><span class="num">1</span>Annual heating energy</h2>
+    <p class="lead-in">One year of space-heating fuel, one row per fuel.</p>
+    <div id="fuels"></div>
+    <button class="btn" id="addFuel" type="button">+ Add another fuel</button>
+    <div class="total">Total heating energy: <b id="totalE">-</b></div>
+  </div>
+
+  <div class="step">
+    <h2><span class="num">2</span>Building size</h2>
+    <p class="lead-in">Conditioned volume. Floor area also unlocks the EUI comparison.</p>
+    <div class="seg" role="tablist">
+      <button type="button" id="modeHeight" class="on">Area × ceiling height</button>
+      <button type="button" id="modeVolume">Enter volume directly</button>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label for="area">Conditioned floor area</label>
+        <div class="withunit"><input type="text" inputmode="decimal" id="area" placeholder="e.g. 6,700"><span class="u">ft²</span></div>
+      </div>
+      <div class="field" id="heightWrap">
+        <label for="height">Average ceiling height</label>
+        <div class="withunit"><input type="text" inputmode="decimal" id="height" placeholder="e.g. 10"><span class="u">ft</span></div>
+      </div>
+      <div class="field" id="volumeWrap" style="display:none">
+        <label for="volume">Conditioned volume</label>
+        <div class="withunit"><input type="text" inputmode="decimal" id="volume" placeholder="e.g. 66,470"><span class="u">ft³</span></div>
+      </div>
+    </div>
+    <div class="derived" id="sizeDerived">Enter floor area and height (or volume).</div>
+  </div>
+
+  <div class="step">
+    <h2><span class="num">3</span>Climate</h2>
+    <p class="lead-in">Heating degree-days for the same 12 months as your fuel data.</p>
+    <div class="field">
+      <label for="hdd">Heating degree-days, base 65 °F (HDD₆₅)</label>
+      <div class="withunit"><input type="text" inputmode="decimal" id="hdd" placeholder="e.g. 7,500"><span class="u">°F·day</span></div>
+    </div>
+    <div class="derived" id="climDerived">Avg. outdoor temperature: <b>-</b></div>
+  </div>
+
+  <div class="step">
+    <h2><span class="num">4</span>Indoor temperature</h2>
+    <p class="lead-in">Energy is rescaled to 65 °F so you're comparing envelopes, not thermostats.</p>
+    <div class="row">
+      <div class="field">
+        <label for="tset">Avg. heating-season indoor temp.</label>
+        <div class="withunit"><input type="text" inputmode="decimal" id="tset" value="65"><span class="u">°F</span></div>
+      </div>
+      <div class="field">
+        <label for="tsetRange">&nbsp;</label>
+        <input type="range" id="tsetRange" min="50" max="75" step="0.5" value="65" aria-label="Indoor temperature slider">
+        <div class="hint" style="display:flex;justify-content:space-between"><span>50 °F</span><span>65</span><span>75 °F</span></div>
+      </div>
+    </div>
+    <div class="derived" id="tDerived">Setpoint adjustment: <b>none (already 65 °F)</b></div>
+  </div>
+
+  <div class="actions noprint">
+    <button class="btn ghost" type="button" id="loadEx">Load an example</button>
+    <button class="btn ghost" type="button" id="reset">Clear all</button>
+  </div>
+</div>
+
+<!-- ============ RESULTS ============ -->
+<aside class="results">
+  <div class="card" id="resultCard">
+    <div class="res-label">Your CAVE number <span style="text-transform:none;letter-spacing:0">(at 65 °F)</span></div>
+    <div id="resultBody">
+      <p class="placeholder">Fill in steps 1–3 to see your result. Step 4 defaults to 65 °F.</p>
+    </div>
+
+    <div class="scale" aria-hidden="true">
+      <div class="bar">
+        <div style="flex:15;background:var(--b1)"></div>
+        <div style="flex:15;background:var(--b2)"></div>
+        <div style="flex:15;background:var(--b3)"></div>
+        <div style="flex:15;background:var(--b4)"></div>
+        <div style="flex:30;background:var(--b5)"></div>
+      </div>
+      <div class="marker" id="marker" style="display:none"></div>
+      <div class="ticks">
+        <span style="left:0%;transform:none">0</span>
+        <span style="left:16.67%">0.15</span><span style="left:33.33%">0.30</span>
+        <span style="left:50%">0.45</span><span style="left:66.67%">0.60</span>
+        <span style="left:100%;transform:translateX(-100%)">0.90+</span>
+      </div>
+      <div class="bandnames">
+        <div style="flex:15">High<br>perf.</div><div style="flex:15">Good</div><div style="flex:15">Moderate</div>
+        <div style="flex:15">Poor</div><div style="flex:30">Very poor</div>
+      </div>
+    </div>
+
+    <div class="metrics" id="metrics" style="display:none">
+      <div class="metric"><div class="k">EUI at 65 °F</div><div class="v" id="mEui">-</div></div>
+      <div class="metric"><div class="k">Avg. ceiling height</div><div class="v" id="mH">-</div></div>
+      <div class="metric"><div class="k">CAVE before setpoint adj.</div><div class="v" id="mRaw">-</div></div>
+      <div class="metric"><div class="k">Heating energy at 65 °F</div><div class="v" id="mE65">-</div></div>
+    </div>
+
+    <div class="meaning" id="meaning"></div>
+
+    <div class="actions noprint">
+      <button class="btn solid" type="button" onclick="window.print()">Print / save as PDF</button>
+    </div>
+  </div>
+</aside>
+</div>
+
+<!-- ============ HELP ============ -->
+<section class="more" id="help">
+  <h2>About CAVE &amp; help with the inputs</h2>
+  <details class="explain">
+    <summary>What does the CAVE number actually tell me?</summary>
+    <p>CAVE is the heating energy a building uses <strong>to keep one cubic foot of air one degree warmer than outdoors, for one day</strong>,
+    at a 65 °F indoor temperature. It describes how well the envelope holds heat, mainly through airtightness and insulation,
+    without being skewed by how big or tall the building is, how cold its climate is, or how warm the occupants keep it.</p>
+    <p>That makes fair comparisons possible: a church against a town office, a Vermont building against a Virginia one, or a building
+    kept at 60 °F against one kept at 70 °F. Lower is better.</p>
+    <p>EUI divides by floor area, so a 9-ft office and a 22-ft sanctuary with the same footprint look like the same building,
+    even though the sanctuary heats more than twice the air. National EUI benchmarks also aren't adjusted for climate or thermostat setting.</p>
+  </details>
+  <details class="explain">
+    <summary>Step 1 · Heating energy: fuels, factors and "% for heating"</summary>
+    <ul>
+      <li>Use one full year of metered or delivered fuel used for <strong>space heating</strong>.</li>
+      <li>If a fuel also heats domestic hot water or runs cooking or other equipment, set <strong>% for heating</strong> to the space-heating share.</li>
+      <li>Fuel is counted as <strong>site energy</strong> (at the meter or tank), as with site EUI. Equipment efficiency is not factored in, so a very
+        inefficient (or a very efficient, e.g. heat-pump) system will shift the number.</li>
+      <li>Conversion factors are from the U.S. EIA (higher heating value): electricity 3,412 Btu/kWh; natural gas 100,000 Btu/therm and 1,036 Btu/ft³;
+        heating oil 138,500 Btu/gal; propane 91,452 Btu/gal; cord wood 20 MMBtu/cord. Kerosene (135,000 Btu/gal) and pellets (16.5 MMBtu/ton) are
+        typical approximations. Choose "Other" to enter your own factor.</li>
+    </ul>
+  </details>
+  <details class="explain">
+    <summary>Step 2 · Building size: volume and ceiling height</summary>
+    <ul>
+      <li>Use the <strong>conditioned volume</strong> inside the air/thermal boundary, the same figure you'd use for ACH50. Unconditioned attics and crawlspaces don't count.</li>
+      <li>For a mixed building, the average ceiling height should be <strong>area-weighted</strong> across all conditioned spaces. A tall sanctuary plus a low fellowship hall averages somewhere in between.</li>
+      <li>Floor area is optional. Adding it shows EUI alongside CAVE and how much ceiling height distorts the EUI.</li>
+    </ul>
+  </details>
+  <details class="explain">
+    <summary>Step 3 · Climate: where to find heating degree-days</summary>
+    <ul>
+      <li>Heating degree-days (base 65 °F) measure how cold a location is over a year. Dividing by HDD removes climate from the comparison.</li>
+      <li>Best practice: use HDD for the <strong>same 12 months</strong> as your fuel data, from a nearby weather station
+        (e.g. <a href="https://www.degreedays.net/" target="_blank" rel="noopener">degreedays.net</a>).</li>
+      <li>If your fuel figure is already weather-normalized, use the long-term normal instead (e.g.
+        <a href="https://www.ncei.noaa.gov/products/land-based-station/us-climate-normals" target="_blank" rel="noopener">NOAA Climate Normals</a>).</li>
+    </ul>
+  </details>
+  <details class="explain">
+    <summary>Step 4 · Indoor temperature: why and how it's normalized</summary>
+    <ul>
+      <li>A building kept at 60 °F will always look better than the same building at 70 °F. Rescaling energy to 65 °F removes that effect.
+        If the building runs cooler than 65 °F, its energy is scaled up; if it runs warmer, its energy is scaled down.</li>
+      <li>Enter a <strong>blended average</strong> of occupied and setback periods. A church held at 55 °F all week and at 68 °F for Sunday services might average around 57–58 °F.</li>
+      <li>The adjustment scales energy by the indoor-to-outdoor temperature difference. This is a first-order approximation that works best within a few degrees of 65 °F.</li>
+    </ul>
+  </details>
+</section>
+
+<!-- ============ REFERENCE ============ -->
+<section class="more">
+  <div class="two">
+    <div>
+      <h2>Reading the scale</h2>
+      <table>
+        <thead><tr><th>Band</th><th>CAVE @ 65 °F</th><th>What it usually indicates</th></tr></thead>
+        <tbody>
+          <tr><td><span class="swatch" style="background:var(--b1)"></span>High performance</td><td class="n">≤ 0.15</td><td>New construction or deep retrofit; tight and well insulated</td></tr>
+          <tr><td><span class="swatch" style="background:var(--b2)"></span>Good</td><td class="n">0.15 – 0.30</td><td>Tightened, insulated envelope</td></tr>
+          <tr><td><span class="swatch" style="background:var(--b3)"></span>Moderate</td><td class="n">0.30 – 0.45</td><td>Partial improvements</td></tr>
+          <tr><td><span class="swatch" style="background:var(--b4)"></span>Poor</td><td class="n">0.45 – 0.60</td><td>Leaky and/or under-insulated</td></tr>
+          <tr><td><span class="swatch" style="background:var(--b5)"></span>Very poor</td><td class="n">&gt; 0.60</td><td>Very leaky, uninsulated</td></tr>
+        </tbody>
+      </table>
+      <p class="hint">This scale is <strong>provisional</strong>. It was developed for cold-climate heating seasons from GMEC field
+        assessments of older Vermont buildings. The upper bands are well populated, but the high-performance end is extrapolated and
+        not yet anchored by measured data. If you have measured data from code-built or high-performance buildings and want to help
+        calibrate it, please get in touch.</p>
+    </div>
+    <div>
+      <h2>Compare: six Vermont assessments</h2>
+      <table id="refTable">
+        <thead><tr><th>Building</th><th>Avg. ceiling</th><th>EUI @65</th><th>CAVE @65</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="hint">EUI in kBtu/ft², CAVE in Btu/ft³·HDD, with energy normalized to 65 °F. Note the Town Office and the 1880s Church:
+        their EUIs are nearly identical (35.3 vs 36.0), but the church's CAVE is about 25% better because its tall
+        sanctuary holds far more air. Floor-area EUI can't capture that difference.</p>
+    </div>
+  </div>
+
+  <h2 style="margin-top:26px">How it's calculated</h2>
+  <div class="formula" id="formula">Step A: outdoor average     T_out = 65 − HDD₆₅ / 365
+Step B: setpoint normalize  E₆₅   = E × (65 − T_out) / (T_set − T_out)
+Step C: CAVE                CAVE  = E₆₅ ÷ (V × HDD₆₅)          [Btu / ft³·HDD]
+        for comparison      EUI₆₅ = E₆₅ ÷ floor area ÷ 1,000   [kBtu / ft²]</div>
+  <p class="hint">Step B scales heating energy by the indoor-to-outdoor temperature difference. It is a first-order approximation,
+    not a calibrated model. It works best when the actual setpoint is within a few degrees of 65 °F. A 65 °F reference matches the base
+    temperature of the degree-days, which keeps the method internally consistent.</p>
+
+  <details class="explain">
+    <summary>Limitations and good practice</summary>
+    <ul>
+      <li><strong>Heating only.</strong> CAVE describes the heating-season envelope. Remove cooling, hot water, cooking and plug loads from the energy figure.</li>
+      <li><strong>Heating systems differ.</strong> Because CAVE uses site energy, compare buildings with very different heating systems with care.</li>
+      <li><strong>Provisional scale.</strong> The bands are a starting framework, not a validated standard. Treat results as a screening and ranking tool, not a substitute for a full assessment.</li>
+    </ul>
+  </details>
+</section>
+
+<footer>
+  CAVE Number Calculator · Green Mountain Enclosure Consulting, LLC · Bristol, Vermont ·
+  <a href="mailto:goose@GMECx.com">goose@GMECx.com</a> · (802) 458-2386<br>
+  Fuel factors: U.S. EIA (electricity 3,412 Btu/kWh; natural gas 1,036 Btu/ft³ and 100,000 Btu/therm; heating oil 138,500 Btu/gal;
+  propane 91,452 Btu/gal; cord wood 20 MMBtu/cord). Kerosene and wood-pellet values are typical approximations. All calculations run in your browser; nothing is sent or stored.
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  // ---------- Fuel table (Btu per unit) ----------
+  var FUELS = [
+    {id:"oil",     name:"Heating oil (#2)",     unit:"gal",    btu:138500},
+    {id:"propane", name:"Propane",              unit:"gal",    btu:91452},
+    {id:"therm",   name:"Natural gas",          unit:"therms", btu:100000},
+    {id:"ccf",     name:"Natural gas",          unit:"ccf",    btu:103600},
+    {id:"kwh",     name:"Electricity",          unit:"kWh",    btu:3412},
+    {id:"kero",    name:"Kerosene",             unit:"gal",    btu:135000, approx:true},
+    {id:"cord",    name:"Cord wood",            unit:"cords",  btu:20000000},
+    {id:"pellet",  name:"Wood pellets",         unit:"tons",   btu:16500000, approx:true},
+    {id:"mmbtu",   name:"Already in MMBtu",     unit:"MMBtu",  btu:1000000},
+    {id:"kbtu",    name:"Already in kBtu",      unit:"kBtu",   btu:1000},
+    {id:"custom",  name:"Other (enter Btu/unit)",unit:"units", btu:null}
+  ];
+  function fuelById(id){ for(var i=0;i<FUELS.length;i++) if(FUELS[i].id===id) return FUELS[i]; return FUELS[0]; }
+
+  // ---------- Reference buildings (GMEC, anonymized; 65 °F basis) ----------
+  var REFS = [
+    {name:"Town Hall (civic)",               area:4425,  vol:43172,  eui:19.9, cave:0.233},
+    {name:"c. 1850s House (residence)",      area:8831,  vol:87589,  eui:27.4, cave:0.357},
+    {name:"Town Office (office)",            area:900,   vol:7218,   eui:35.3, cave:0.503},
+    {name:"c. 1880s Church (worship)",       area:15096, vol:186672, eui:36.0, cave:0.376},
+    {name:"c. 1920s Church (worship)",       area:6700,  vol:66470,  eui:47.3, cave:0.578},
+    {name:"c. 1820s General Store (retail)", area:3765,  vol:33811,  eui:57.1, cave:0.726}
+  ];
+
+  var BANDS = [
+    {max:0.15,  name:"High performance", color:"var(--b1)",
+     text:"New-construction or deep-retrofit territory: tight and well insulated."},
+    {max:0.30,  name:"Good", color:"var(--b2)",
+     text:"A tightened, insulated envelope. Remaining gains are in targeted details."},
+    {max:0.45,  name:"Moderate", color:"var(--b3)",
+     text:"Partially improved. Air sealing and insulation are often still cost-effective."},
+    {max:0.60,  name:"Poor", color:"var(--b4)",
+     text:"Likely leaky and/or under-insulated. Blower-door-guided air sealing is usually the first step."},
+    {max:Infinity, name:"Very poor", color:"var(--b5)",
+     text:"Very leaky, largely uninsulated. A strong candidate for an envelope assessment."}
+  ];
+  function bandFor(c){ for(var i=0;i<BANDS.length;i++) if(c<=BANDS[i].max) return BANDS[i]; return BANDS[BANDS.length-1]; }
+
+  var REF_H = 9; // reference ceiling height (ft) for the "what EUI would say" comparison
+
+  // ---------- Pure calculation (exported for testing) ----------
+  function calc(p){
+    // p: {E (Btu), V (ft3), A (ft2|null), HDD, Tset}
+    var Tout = 65 - p.HDD/365;
+    var denom = p.Tset - Tout;
+    var factor = denom > 0 ? (65 - Tout)/denom : NaN;
+    var E65 = p.E * factor;
+    var cave = E65 / (p.V * p.HDD);
+    var caveRaw = p.E / (p.V * p.HDD);
+    var eui = p.A ? E65 / p.A / 1000 : null;
+    var h = p.A ? p.V / p.A : null;
+    return {Tout:Tout, factor:factor, E65:E65, cave:cave, caveRaw:caveRaw, eui:eui, h:h};
+  }
+  window.CAVE_calc = calc;
+
+  // ---------- Helpers ----------
+  function $(id){ return document.getElementById(id); }
+  function num(v){
+    if(v==null) return NaN;
+    v = String(v).replace(/[, ]/g,"").trim();
+    if(v==="") return NaN;
+    var n = Number(v); return isFinite(n) ? n : NaN;
+  }
+  function fmt(n,d){ if(!isFinite(n)) return "-"; return n.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d}); }
+  function fmtE(btu){
+    if(!isFinite(btu)) return "-";
+    if(btu>=1e6) return fmt(btu/1e6, btu>=1e8?0:1) + " MMBtu";
+    return fmt(btu/1e3,0) + " kBtu";
+  }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];}); }
+
+  // ---------- Fuel rows ----------
+  var fuelsEl = $("fuels");
+  function fuelOptions(sel){
+    return FUELS.map(function(f){
+      return '<option value="'+f.id+'"'+(f.id===sel?' selected':'')+'>'+esc(f.name)+(f.id==="custom"||f.id==="mmbtu"||f.id==="kbtu"?"":" ("+f.unit+")")+'</option>';
+    }).join("");
+  }
+  function addFuel(id, amt, pct, customBtu){
+    var row = document.createElement("div");
+    row.className = "fuel";
+    row.innerHTML =
+      '<div><label>Fuel</label><select class="f-type">'+fuelOptions(id||"oil")+'</select></div>'+
+      '<div><label>Amount per year</label><div class="withunit"><input type="text" inputmode="decimal" class="f-amt" placeholder="0"><span class="u f-unit"></span></div></div>'+
+      '<div><label>% for heating</label><div class="withunit"><input type="text" inputmode="decimal" class="f-pct" value="100"><span class="u">%</span></div></div>'+
+      '<button class="rm" type="button" title="Remove this fuel" aria-label="Remove this fuel">×</button>'+
+      '<div class="custom"><label>Btu per unit</label><input type="text" inputmode="decimal" class="f-btu" placeholder="e.g. 138,500"></div>';
+    fuelsEl.appendChild(row);
+    if(amt!=null) row.querySelector(".f-amt").value = amt;
+    if(pct!=null) row.querySelector(".f-pct").value = pct;
+    if(customBtu!=null) row.querySelector(".f-btu").value = customBtu;
+    row.querySelector(".rm").addEventListener("click",function(){
+      if(fuelsEl.children.length>1){ row.remove(); update(); }
+      else { row.querySelector(".f-amt").value=""; update(); }
+    });
+    row.querySelector(".f-type").addEventListener("change", function(){ syncRow(row); update(); });
+    row.addEventListener("input", update);
+    syncRow(row);
+  }
+  function syncRow(row){
+    var f = fuelById(row.querySelector(".f-type").value);
+    row.querySelector(".f-unit").textContent = f.unit;
+    row.classList.toggle("is-custom", f.id==="custom");
+  }
+  function totalEnergy(){
+    var tot = 0, any = false, bad = false;
+    Array.prototype.forEach.call(fuelsEl.children, function(row){
+      var f = fuelById(row.querySelector(".f-type").value);
+      var amtEl=row.querySelector(".f-amt"), pctEl=row.querySelector(".f-pct"), btuEl=row.querySelector(".f-btu");
+      var amt = num(amtEl.value), pct = num(pctEl.value), per = f.id==="custom" ? num(btuEl.value) : f.btu;
+      amtEl.classList.toggle("bad", amtEl.value.trim()!=="" && !(amt>=0));
+      pctEl.classList.toggle("bad", !(pct>=0 && pct<=100));
+      if(f.id==="custom") btuEl.classList.toggle("bad", btuEl.value.trim()!=="" && !(per>0));
+      if(amt>0 && pct>=0 && pct<=100 && per>0){ tot += amt*per*pct/100; any = true; }
+      else if(amtEl.value.trim()!=="") bad = true;
+    });
+    return any && !bad ? tot : (any ? tot : NaN);
+  }
+
+  // ---------- Size mode ----------
+  var mode = "height";
+  function setMode(m){
+    mode = m;
+    $("modeHeight").classList.toggle("on", m==="height");
+    $("modeVolume").classList.toggle("on", m==="volume");
+    $("heightWrap").style.display = m==="height" ? "" : "none";
+    $("volumeWrap").style.display = m==="volume" ? "" : "none";
+    update();
+  }
+  $("modeHeight").addEventListener("click", function(){ setMode("height"); });
+  $("modeVolume").addEventListener("click", function(){ setMode("volume"); });
+
+  // ---------- Setpoint sync ----------
+  $("tsetRange").addEventListener("input", function(){ $("tset").value = this.value; update(); });
+  $("tset").addEventListener("input", function(){ var v=num(this.value); if(isFinite(v)) $("tsetRange").value = v; });
+
+  ["area","height","volume","hdd","tset"].forEach(function(id){ $(id).addEventListener("input", update); });
+  $("addFuel").addEventListener("click", function(){ addFuel("kwh"); update(); });
+
+  // ---------- Reference dots ----------
+  function pos(c){ return Math.max(0, Math.min(1, c/0.9))*100; }
+
+  function renderRefTable(you){
+    var rows = REFS.map(function(r){ return {name:r.name, h:r.vol/r.area, eui:r.eui, cave:r.cave, you:false}; });
+    if(you) rows.push(you);
+    rows.sort(function(a,b){ return a.cave-b.cave; });
+    $("refTable").querySelector("tbody").innerHTML = rows.map(function(r){
+      return '<tr'+(r.you?' class="you"':'')+'><td><span class="swatch" style="background:'+bandFor(r.cave).color+'"></span>'+esc(r.name)+'</td>'+
+        '<td class="n">'+(r.h?fmt(r.h,1)+' ft':'-')+'</td><td class="n">'+(r.eui!=null?fmt(r.eui,1):'-')+'</td><td class="n">'+fmt(r.cave,3)+'</td></tr>';
+    }).join("");
+  }
+
+  // ---------- Main update ----------
+  function update(){
+    var E = totalEnergy();
+    $("totalE").textContent = isFinite(E) && E>0 ? fmtE(E) + "  (" + fmt(E,0) + " Btu)" : "-";
+
+    var A = num($("area").value), H = num($("height").value), Vd = num($("volume").value);
+    var V = mode==="height" ? (A>0 && H>0 ? A*H : NaN) : (Vd>0 ? Vd : NaN);
+    var Aok = A>0 ? A : null;
+    $("area").classList.toggle("bad", $("area").value.trim()!=="" && !(A>0));
+    $("height").classList.toggle("bad", $("height").value.trim()!=="" && !(H>0));
+    $("volume").classList.toggle("bad", $("volume").value.trim()!=="" && !(Vd>0));
+    if(V>0){
+      var hh = Aok ? V/Aok : null;
+      $("sizeDerived").innerHTML = "Conditioned volume: <b>"+fmt(V,0)+" ft³</b>" + (hh ? " · average ceiling height <b>"+fmt(hh,1)+" ft</b>" : " · add floor area to see ceiling height and EUI");
+    } else {
+      $("sizeDerived").textContent = mode==="height" ? "Enter floor area and average ceiling height." : "Enter conditioned volume (floor area optional).";
+    }
+
+    var HDD = num($("hdd").value);
+    $("hdd").classList.toggle("bad", $("hdd").value.trim()!=="" && !(HDD>0 && HDD<20000));
+    var hddOk = HDD>0 && HDD<20000;
+    $("climDerived").innerHTML = "Avg. outdoor temperature: <b>" + (hddOk ? fmt(65-HDD/365,1)+" °F" : "-") + "</b>";
+
+    var Tset = num($("tset").value);
+    var tOk = isFinite(Tset) && Tset>=40 && Tset<=85;
+    $("tset").classList.toggle("bad", !tOk);
+
+    var ready = E>0 && V>0 && hddOk && tOk;
+    var r = ready ? calc({E:E, V:V, A:Aok, HDD:HDD, Tset:Tset}) : null;
+    if(r && !(r.factor>0)) { ready=false; }
+
+    // setpoint derived
+    if(hddOk && tOk){
+      var Tout = 65-HDD/365, d = Tset-Tout;
+      if(d<=0) $("tDerived").innerHTML = "<b>Indoor temperature must be above the average outdoor temperature.</b>";
+      else {
+        var f = (65-Tout)/d;
+        $("tDerived").innerHTML = Math.abs(f-1)<0.0005 ? "Setpoint adjustment: <b>none (already 65 °F)</b>" :
+          "Setpoint adjustment: energy × <b>"+fmt(f,3)+"</b> ("+(f>1?"+":"")+fmt((f-1)*100,1)+"%), scaled "+(f>1?"up":"down")+" to 65 °F.";
+      }
+    } else $("tDerived").innerHTML = "Setpoint adjustment: <b>-</b> (needs HDD)";
+
+    // results
+    var body = $("resultBody"), marker = $("marker");
+    if(!ready){
+      body.innerHTML = '<p class="placeholder">Fill in steps 1–3 to see your result. Step 4 defaults to 65 °F.</p>';
+      marker.style.display="none"; $("metrics").style.display="none"; $("meaning").innerHTML="";
+      renderRefTable(null);
+      $("formula").textContent = FORMULA_GENERIC;
+      return;
+    }
+    var b = bandFor(r.cave);
+    body.innerHTML = '<div class="big">'+fmt(r.cave,3)+'<small>Btu/ft³·HDD</small></div>'+
+      '<span class="band-pill" style="background:'+b.color+'">'+b.name+'</span>';
+    marker.style.display=""; marker.style.left = pos(r.cave)+"%";
+
+    $("metrics").style.display="";
+    $("mEui").innerHTML = r.eui!=null ? fmt(r.eui,1)+' <small>kBtu/ft²</small>' : '<small>add floor area</small>';
+    $("mH").innerHTML = r.h!=null ? fmt(r.h,1)+' <small>ft</small>' : '<small>add floor area</small>';
+    $("mRaw").innerHTML = fmt(r.caveRaw,3)+' <small>at '+fmt(Tset,1)+' °F</small>';
+    $("mE65").innerHTML = fmtE(r.E65).replace(/ (MMBtu|kBtu)$/,' <small>$1</small>');
+
+    // meaning
+    var html = '<p>'+b.text+'</p>';
+    var better = REFS.filter(function(x){return x.cave < r.cave;}).length;
+    html += '<p>Better than <strong>'+(REFS.length-better)+' of '+REFS.length+'</strong> GMEC reference buildings (table below).</p>';
+    if(r.h!=null){
+      var ratio = r.h/REF_H, euiRef = r.cave*REF_H*HDD/1000;
+      if(ratio>1.15){
+        html += '<div class="callout"><strong>EUI penalizes this building '+fmt(ratio,1)+'×.</strong> With 9-ft ceilings, the same envelope would post EUI <strong>'+fmt(euiRef,1)+'</strong>, not '+fmt(r.eui,1)+'.</div>';
+      } else if(ratio<0.87){
+        html += '<div class="callout warn"><strong>EUI flatters this building.</strong> With 9-ft ceilings, the same envelope would post EUI <strong>'+fmt(euiRef,1)+'</strong>, not '+fmt(r.eui,1)+'.</div>';
+      } else {
+        html += '<div class="callout">Ceilings near 9 ft, so EUI and CAVE roughly agree here.</div>';
+      }
+    }
+    if(Math.abs(Tset-65)>8){
+      html += '<div class="callout warn">Indoor temp is more than 8 °F from 65 °F. The setpoint adjustment is approximate, so use with caution.</div>';
+    }
+    $("meaning").innerHTML = html;
+
+    renderRefTable({name:"Your building", h:r.h, eui:r.eui, cave:r.cave, you:true});
+
+    $("formula").textContent =
+      "Step A: outdoor average     T_out = 65 − "+fmt(HDD,0)+" / 365 = "+fmt(r.Tout,2)+" °F\n"+
+      "Step B: setpoint normalize  E₆₅   = "+fmt(E,0)+" × (65 − "+fmt(r.Tout,2)+") / ("+fmt(Tset,1)+" − "+fmt(r.Tout,2)+")\n"+
+      "                                  = "+fmt(r.E65,0)+" Btu\n"+
+      "Step C: CAVE                CAVE  = "+fmt(r.E65,0)+" ÷ ("+fmt(V,0)+" ft³ × "+fmt(HDD,0)+")\n"+
+      "                                  = "+fmt(r.cave,3)+" Btu / ft³·HDD\n"+
+      (r.eui!=null ? "        for comparison      EUI₆₅ = "+fmt(r.E65,0)+" ÷ "+fmt(Aok,0)+" ft² ÷ 1,000 = "+fmt(r.eui,1)+" kBtu / ft²" : "        (add floor area to see EUI₆₅)");
+  }
+  var FORMULA_GENERIC = $("formula").textContent;
+
+  // ---------- Example & reset ----------
+  $("loadEx").addEventListener("click", function(){
+    // Illustrative tall assembly hall (hypothetical): 1,800 gal oil, 85% for heat; 5,000 ft² at 20 ft; 7,600 HDD; kept at 60 °F
+    fuelsEl.innerHTML=""; addFuel("oil","1,800","85");
+    setMode("height"); $("area").value="5,000"; $("height").value="20"; $("volume").value="";
+    $("hdd").value="7,600"; $("tset").value="60"; $("tsetRange").value=60; update();
+  });
+  $("reset").addEventListener("click", function(){
+    fuelsEl.innerHTML=""; addFuel("oil");
+    ["area","height","volume","hdd"].forEach(function(id){ $(id).value=""; });
+    $("tset").value="65"; $("tsetRange").value=65; setMode("height");
+  });
+
+  addFuel("oil");
+  update();
+})();
+</script>
+</body>
+</html>
