@@ -87,6 +87,21 @@
   .service-card p{font-size:14.5px;margin-bottom:14px;}
   .service-card .more{color:var(--green-deep);font-weight:600;font-size:14px;}
 
+  /* ── CAVE showcase ── */
+  .cave-showcase{background:var(--green-soft);}
+  .cave-showcase .row{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;}
+  .cave-showcase .eyebrow{color:var(--red-door);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px;}
+  .cave-showcase h2{margin-bottom:6px;}
+  .cave-showcase .acro{font-size:17px;color:var(--gray-text);margin-bottom:14px;}
+  .cave-showcase .acro b{color:var(--red-door);font-size:1.25em;}
+  .cave-showcase p{font-size:16px;}
+  .cave-showcase .preview{background:#fff;border:1px solid var(--gray-line);border-radius:8px;padding:24px;box-shadow:0 8px 28px rgba(0,0,0,0.06);text-align:center;}
+  .cave-showcase .preview .caption{color:var(--gray-text);font-size:13px;margin-top:14px;}
+  .btn-cave{background:var(--green-deep);color:#fff;padding:12px 22px;border-radius:4px;font-weight:600;}
+  .btn-cave:hover{background:#144a18;text-decoration:none;}
+  .btn-cave-out{background:transparent;color:var(--green-deep);border:1.5px solid var(--green-deep);padding:12px 22px;border-radius:4px;font-weight:600;}
+  .btn-cave-out:hover{background:#fff;text-decoration:none;}
+
   /* ── ATP showcase ── */
   .atp-showcase{background:linear-gradient(135deg,#faf8f2 0%,#f0ebdc 100%);}
   .atp-showcase .row{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;}
@@ -136,6 +151,8 @@
     h2{font-size:30px;}
     .service-grid{grid-template-columns:1fr;}
     .atp-showcase .row{grid-template-columns:1fr;}
+    .cave-showcase .row{grid-template-columns:1fr;}
+    .cave-showcase .preview{order:2;}
     .why .row{grid-template-columns:1fr;}
     .contact-grid{grid-template-columns:1fr;gap:22px;}
     nav ul{display:none;}
@@ -156,6 +173,7 @@
     <ul>
       <li><a href="#services">Services</a></li>
       <li><a href="#atp">Free Test Plan Tool</a></li>
+      <li><a href="#cave">CAVE Calculator</a></li>
       <li><a href="#why">About</a></li>
       <li><a href="#contact" class="cta">Get in Touch</a></li>
     </ul>
@@ -251,6 +269,27 @@
     <div class="preview">
       <img src="atp-preview.jpg" alt="Airtightness Test Planner — floor plan markup in progress" style="width:100%;border-radius:6px;display:block;">
       <p class="caption">Screenshot of the Airtightness Test Planner app in action</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ CAVE SHOWCASE ═══════════════════ -->
+<section class="section cave-showcase" id="cave">
+  <div class="container row">
+    <div class="preview">
+      <img src="cave-preview.jpg" alt="CAVE Number Calculator — inputs and result panel" style="width:100%;border-radius:6px;display:block;">
+      <p class="caption">The CAVE Number Calculator with an example building loaded</p>
+    </div>
+    <div>
+      <div class="eyebrow">Free tool for the community</div>
+      <h2>CAVE Number Calculator</h2>
+      <p class="acro"><b>C</b>limate-<b>A</b>djusted <b>V</b>olumetric <b>E</b>UI</p>
+      <p>EUI divides energy by floor area, so it can't tell a 9-ft office from a 22-ft sanctuary — and national benchmarks don't account for climate or thermostat setting. The CAVE number divides heating energy by conditioned volume and heating degree-days, normalized to a common 65&nbsp;°F indoors, for a fairer way to compare building envelopes.</p>
+      <p>Enter a year of fuel use, the building's size, local degree-days, and indoor temperature. No account, no subscription, no data leaves your computer.</p>
+      <div class="atp-btns">
+        <a href="CAVE%20Calculator.html" class="btn-cave" target="_blank" rel="noopener">Launch the Calculator</a>
+        <a href="CAVE%20Calculator.html" class="btn-cave-out" download>Download Offline Build</a>
+      </div>
     </div>
   </div>
 </section>
